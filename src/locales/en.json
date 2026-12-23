@@ -71,6 +71,9 @@
       "fan": "Hand fan",
       "capybara": "Mini capybara"
     },
-    "extra": "Extras"
+    "extra": "Extras",
+    "view": "View",
+    "viewChips": "Text",
+    "viewImages": "Images"
   }
 }

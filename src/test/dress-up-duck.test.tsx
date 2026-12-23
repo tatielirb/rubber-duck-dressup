@@ -122,6 +122,50 @@ describe('patinho vestível', () => {
   })
 })
 
+describe('modo de exibição', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('começa mostrando a imagem de cada item', () => {
+    const { container } = renderDuck()
+    expect(screen.getByRole('radio', { name: 'Imagens' }).getAttribute('aria-checked')).toBe('true')
+    const tiles = container.querySelectorAll('[role="tabpanel"] button')
+    expect(tiles.length).toBeGreaterThan(10)
+    for (const tile of tiles) expect(tile.querySelector('svg')).not.toBeNull()
+  })
+
+  it('mostra só o item na imagem, sem o patinho', () => {
+    const { container } = renderDuck()
+    for (const tile of container.querySelectorAll('[role="tabpanel"] button')) {
+      expect(tile.querySelector('[data-duck]')).toBeNull()
+    }
+  })
+
+  it('troca para texto, sem imagens', () => {
+    const { container } = renderDuck()
+    fireEvent.click(screen.getByRole('radio', { name: 'Texto' }))
+    expect(screen.getByRole('radio', { name: 'Texto' }).getAttribute('aria-checked')).toBe('true')
+    expect(container.querySelectorAll('[role="tabpanel"] svg').length).toBe(0)
+  })
+
+  it('veste e tira o item pelo modo imagens, mantendo as categorias', () => {
+    renderDuck()
+    fireEvent.click(screen.getByRole('tab', { name: /Rosto/ }))
+    const item = screen.getByRole('button', { name: /Bigode/ })
+    fireEvent.click(item)
+    expect(item.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(item)
+    expect(item.getAttribute('aria-pressed')).toBe('false')
+  })
+
+  it('lembra o modo escolhido', () => {
+    renderDuck()
+    fireEvent.click(screen.getByRole('radio', { name: 'Texto' }))
+    cleanup()
+    renderDuck()
+    expect(screen.getByRole('radio', { name: 'Texto' }).getAttribute('aria-checked')).toBe('true')
+  })
+})
+
 describe('acessórios', () => {
   it('todos têm nome em português, inglês e espanhol', async () => {
     const { accessories } = await import('@/components/DuckAccessories')

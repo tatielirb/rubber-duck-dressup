@@ -166,3 +166,8 @@
     transform: translateY(0) scale(1.05, 0.94);
   }
 }
+
+/* No modo imagens o item aparece sozinho, sem a cabeça do patinho para esconder partes dele (ex.: fone de ouvido). */
+.item-bare [mask] {
+  mask: none;
+}

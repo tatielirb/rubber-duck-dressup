@@ -71,6 +71,9 @@
       "fan": "Leque",
       "capybara": "Mini capivara"
     },
-    "extra": "Extras"
+    "extra": "Extras",
+    "view": "Exibição",
+    "viewChips": "Texto",
+    "viewImages": "Imagens"
   }
 }

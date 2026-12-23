@@ -1,8 +1,22 @@
 import { useTranslation } from 'react-i18next'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { accessories, slots, type Slot } from '@/components/DuckAccessories'
+import { AccessoryTile } from '@/components/AccessoryTile'
 import { DressDuck } from '@/components/DressDuck'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/utils'
+
+type View = 'chips' | 'images'
+
+const viewKey = 'duck-view'
+
+function readView(): View {
+  try {
+    return localStorage.getItem(viewKey) === 'chips' ? 'chips' : 'images'
+  } catch {
+    return 'images'
+  }
+}
 
 type Outfit = Partial<Record<Slot, string>>
 
@@ -62,6 +76,14 @@ export function DressUpDuck() {
   const [hop, setHop] = useState(0)
   const [bubble, setBubble] = useState(false)
   const [tab, setTab] = useState<Slot>('head')
+  const [view, setView] = useState<View>(readView)
+
+  const changeView = (next: View) => {
+    setView(next)
+    try {
+      localStorage.setItem(viewKey, next)
+    } catch {}
+  }
 
   useEffect(() => {
     try {
@@ -131,6 +153,22 @@ export function DressUpDuck() {
           <p className="font-heading text-xl font-bold">{t('dress.title')}</p>
           <p className="text-muted-foreground text-sm">{t('dress.hint')}</p>
         </div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-muted-foreground text-sm">{t('dress.view')}</span>
+          <ToggleGroup
+            type="single"
+            value={view}
+            aria-label={t('dress.view')}
+            onValueChange={(next) => next && changeView(next as View)}
+          >
+            <ToggleGroupItem value="chips" className="px-3">
+              {t('dress.viewChips')}
+            </ToggleGroupItem>
+            <ToggleGroupItem value="images" className="px-3">
+              {t('dress.viewImages')}
+            </ToggleGroupItem>
+          </ToggleGroup>
+        </div>
         <div role="tablist" aria-label={t('dress.title')} className="flex flex-wrap gap-1 border-b">
           {slots.map((slot) => (
             <button
@@ -153,25 +191,42 @@ export function DressUpDuck() {
             </button>
           ))}
         </div>
-        <div role="tabpanel" id="dress-panel" aria-labelledby={`dress-tab-${tab}`} className="flex flex-wrap gap-2">
+        <div
+          role="tabpanel"
+          id="dress-panel"
+          aria-labelledby={`dress-tab-${tab}`}
+          className={
+            view === 'images' ? 'grid grid-cols-[repeat(auto-fill,minmax(76px,1fr))] gap-2' : 'flex flex-wrap gap-2'
+          }
+        >
           {accessories
             .filter((item) => item.slot === tab)
-            .map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={outfit[tab] === item.id}
-                onClick={() => toggle(tab, item.id)}
-                className={cn(
-                  'rounded-full border px-3 py-1 text-sm transition-colors',
-                  outfit[tab] === item.id
-                    ? 'border-primary bg-primary text-primary-foreground'
-                    : 'hover:border-primary',
-                )}
-              >
-                {label(item.id)}
-              </button>
-            ))}
+            .map((item) =>
+              view === 'images' ? (
+                <AccessoryTile
+                  key={item.id}
+                  label={label(item.id)}
+                  art={item.art}
+                  pressed={outfit[tab] === item.id}
+                  onClick={() => toggle(tab, item.id)}
+                />
+              ) : (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={outfit[tab] === item.id}
+                  onClick={() => toggle(tab, item.id)}
+                  className={cn(
+                    'rounded-full border px-3 py-1 text-sm transition-colors',
+                    outfit[tab] === item.id
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'hover:border-primary',
+                  )}
+                >
+                  {label(item.id)}
+                </button>
+              ),
+            )}
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
           <button
