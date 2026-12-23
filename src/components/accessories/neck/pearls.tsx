@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import type { Accessory } from '../types'
 
 const pearlSpots = Array.from({ length: 7 }, (_, index) => {

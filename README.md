@@ -7,7 +7,66 @@ Born from the dress-up duck of my portfolio.
 
 ## Stack
 
-React 19, TypeScript, Vite, Tailwind CSS v4, react-i18next, Radix UI, Vitest + Testing Library.
+React 19, TypeScript, Vite, Tailwind CSS v4, Radix UI, Vitest + Testing Library. The site chrome uses react-i18next; the component itself has its own small text layer.
+
+## Use it as a package
+
+The component is published on npm as `@tatielirb/rubber-duck-dressup`.
+
+```bash
+npm install @tatielirb/rubber-duck-dressup
+```
+
+```tsx
+import { DressUpDuck } from '@tatielirb/rubber-duck-dressup'
+import '@tatielirb/rubber-duck-dressup/style.css'
+
+export function About() {
+  return <DressUpDuck locale="pt" />
+}
+```
+
+| Prop            | Description                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| `locale`        | Language of the texts: `pt`, `en` or `es` (`pt-BR`, `en-US`... also work). Default: `en`.   |
+| `storagePrefix` | Prefix of the keys kept in the browser (`localStorage` and `sessionStorage`). Default: `duck`. |
+| `className`     | Class added to the root element.                                                            |
+
+Also exported: `DressDuck` (just the duck SVG), `accessories`, `slots`, `duckColors`, `duckColorIds`, and the image
+helpers `imageFormats`, `renderDuckPng` and `saveDuckImage`.
+
+**Styles.** `style.css` is already compiled, so the host site does not need Tailwind. Every rule is scoped to the
+component's root (`.rdd`), so it does not change the rest of the page.
+
+- **Theme:** dark by default. The light theme is used when an ancestor has the class `light` (for example
+  `<html class="light">`) or `data-theme="light"`.
+- **Colors:** they are CSS variables on `.rdd` (`--background`, `--card`, `--foreground`, `--primary`, `--border`...).
+  Override them from your own CSS to match your site.
+- **Font:** the component inherits the font of the page. Set `--duck-heading-font` to use another one for the headings.
+
+**Next.js (App Router).** The package is marked as a client component (`'use client'`), so it can be imported from a
+server component. Its data exports (`accessories`, `duckColors`...) are only available on the client side.
+
+**Peer dependencies:** React 19 and React DOM 19.
+
+### Building the package
+
+```bash
+npm run build:lib   # writes dist-lib/ (index.js, style.css and the types)
+npm pack --dry-run  # shows what would be published
+```
+
+Publishing is manual: `npm publish` (the `prepublishOnly` script type-checks, tests and builds first).
+
+## License
+
+Copyright (c) 2026 Tatieli Ramos.
+
+Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). You can read, study and use the code for
+noncommercial purposes, such as personal projects, learning and research. **Commercial use needs written permission**:
+get in touch at https://www.tatielirb.com.br.
+
+The artwork (the SVG accessories and the duck) is part of the code and is covered by the same license.
 
 ## Scripts
 
@@ -27,7 +86,9 @@ npm test
 - `src/components/accessories/`: one file per accessory (SVG), grouped by slot folder (`head`, `face`, `neck`, `extra`), plus `shared/` helpers and an `index.ts` that lists them in display order.
 - `src/components/DressUpDuck.tsx`: tabs, chips, random outfit (kept in `sessionStorage`), quack and hop.
 - `src/locales/{pt,en,es}.json`: texts and accessory names.
-- `src/index.css`: theme tokens (same palette as the portfolio).
+- `src/index.css`: theme tokens (same palette as the portfolio) for the site.
+- `src/index.ts`, `src/duck-lib.css` and `vite.lib.config.ts`: the entry, the scoped styles and the build of the npm package.
+- `src/lib/text.tsx`: the texts of the component (`pt`, `en`, `es`), independent from the site's i18n.
 
 ## Adding an accessory
 

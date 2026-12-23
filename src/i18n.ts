@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import en from '@/locales/en.json'

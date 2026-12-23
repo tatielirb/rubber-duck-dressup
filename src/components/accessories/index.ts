@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import type { Accessory, Slot } from './types'
 import umbrella from './extra/umbrella'
 import bow from './head/bow'

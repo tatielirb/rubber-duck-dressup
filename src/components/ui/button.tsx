@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Slot } from 'radix-ui'
 import type { ComponentProps } from 'react'

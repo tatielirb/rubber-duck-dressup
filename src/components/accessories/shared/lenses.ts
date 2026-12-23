@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 export const dark = { fill: '#2b2548', stroke: '#8a83b5', strokeWidth: 1, strokeLinejoin: 'round' } as const
 
 export const lensScale = 0.8

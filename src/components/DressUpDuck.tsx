@@ -1,30 +1,39 @@
-import { useTranslation } from 'react-i18next'
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { accessories, slots, type Slot } from '@/components/accessories'
 import { AccessoryTile } from '@/components/AccessoryTile'
 import { DressDuck } from '@/components/DressDuck'
 import { SaveImage } from '@/components/SaveImage'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { duckColorIds, duckColors, type DuckColorId } from '@/lib/duckColors'
+import { DuckTextProvider, useDuckText } from '@/lib/text'
 import { cn } from '@/lib/utils'
 
 type View = 'chips' | 'images'
 
-const viewKey = 'duck-view'
+/** Chaves do navegador. O prefixo evita colisão com o site que usar o componente. */
+function keysFor(prefix: string) {
+  return {
+    view: `${prefix}-view`,
+    color: `${prefix}-color`,
+    outfit: `${prefix}-outfit`,
+    event: `${prefix}-outfit-change`,
+  }
+}
 
-function readView(): View {
+type Keys = ReturnType<typeof keysFor>
+
+function readView(keys: Keys): View {
   try {
-    return localStorage.getItem(viewKey) === 'chips' ? 'chips' : 'images'
+    return localStorage.getItem(keys.view) === 'chips' ? 'chips' : 'images'
   } catch {
     return 'images'
   }
 }
 
-const colorKey = 'duck-color'
-
-function readColor(): DuckColorId {
+function readColor(keys: Keys): DuckColorId {
   try {
-    const saved = localStorage.getItem(colorKey)
+    const saved = localStorage.getItem(keys.color)
     return duckColorIds.find((id) => id === saved) ?? 'yellow'
   } catch {
     return 'yellow'
@@ -33,17 +42,9 @@ function readColor(): DuckColorId {
 
 type Outfit = Partial<Record<Slot, string>>
 
-const storageKey = 'duck-outfit'
-const changeEvent = 'duck-outfit-change'
-
-function subscribe(callback: () => void) {
-  window.addEventListener(changeEvent, callback)
-  return () => window.removeEventListener(changeEvent, callback)
-}
-
-function read() {
+function read(keys: Keys) {
   try {
-    return sessionStorage.getItem(storageKey) ?? ''
+    return sessionStorage.getItem(keys.outfit) ?? ''
   } catch {
     return ''
   }
@@ -75,35 +76,62 @@ function parse(raw: string): Outfit {
   }
 }
 
-function save(outfit: Outfit) {
+function save(keys: Keys, outfit: Outfit) {
   try {
-    sessionStorage.setItem(storageKey, JSON.stringify(outfit))
+    sessionStorage.setItem(keys.outfit, JSON.stringify(outfit))
   } catch {}
-  window.dispatchEvent(new Event(changeEvent))
+  window.dispatchEvent(new Event(keys.event))
 }
 
-export function DressUpDuck() {
-  const { t } = useTranslation()
-  const raw = useSyncExternalStore(subscribe, read, () => '')
+export type DressUpDuckProps = {
+  /** Idioma dos textos: `pt`, `en` ou `es` (aceita também `pt-BR`, `en-US`...). Outros caem no inglês. */
+  locale?: string
+  /** Prefixo das chaves guardadas no navegador. Padrão: `duck`. */
+  storagePrefix?: string
+  className?: string
+}
+
+export function DressUpDuck({ locale, storagePrefix = 'duck', className }: DressUpDuckProps) {
+  return (
+    <DuckTextProvider locale={locale}>
+      <DressUpDuckContent storagePrefix={storagePrefix} className={className} />
+    </DuckTextProvider>
+  )
+}
+
+function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: string; className?: string }) {
+  const t = useDuckText()
+  const uid = useId()
+  const keys = useMemo(() => keysFor(storagePrefix), [storagePrefix])
+  const [root, setRoot] = useState<HTMLDivElement | null>(null)
+  const subscribe = useCallback(
+    (callback: () => void) => {
+      window.addEventListener(keys.event, callback)
+      return () => window.removeEventListener(keys.event, callback)
+    },
+    [keys],
+  )
+  const readOutfit = useCallback(() => read(keys), [keys])
+  const raw = useSyncExternalStore(subscribe, readOutfit, () => '')
   const outfit = useMemo(() => parse(raw), [raw])
   const [hop, setHop] = useState(0)
   const [bubble, setBubble] = useState(false)
   const [tab, setTab] = useState<Slot>('head')
-  const [view, setView] = useState<View>(readView)
-  const [color, setColor] = useState<DuckColorId>(readColor)
+  const [view, setView] = useState<View>(() => readView(keys))
+  const [color, setColor] = useState<DuckColorId>(() => readColor(keys))
 
   const changeView = (next: View) => {
     setView(next)
     try {
-      localStorage.setItem(viewKey, next)
+      localStorage.setItem(keys.view, next)
     } catch {}
   }
 
   useEffect(() => {
     try {
-      if (sessionStorage.getItem(storageKey) === null) save(randomOutfit())
+      if (sessionStorage.getItem(keys.outfit) === null) save(keys, randomOutfit())
     } catch {}
-  }, [])
+  }, [keys])
 
   useEffect(() => {
     if (!bubble) return
@@ -112,7 +140,7 @@ export function DressUpDuck() {
   }, [bubble])
 
   const change = (next: Outfit) => {
-    save(next)
+    save(keys, next)
     setHop((count) => count + 1)
   }
 
@@ -124,7 +152,7 @@ export function DressUpDuck() {
   const changeColor = (next: DuckColorId) => {
     setColor(next)
     try {
-      localStorage.setItem(colorKey, next)
+      localStorage.setItem(keys.color, next)
     } catch {}
   }
 
@@ -140,7 +168,7 @@ export function DressUpDuck() {
   const label = (id: string) => t(`dress.items.${id}`)
 
   return (
-    <div className="flex flex-col items-center gap-8">
+    <div ref={setRoot} className={cn('rdd flex flex-col items-center gap-8', className)}>
       <div ref={duckBox} className="relative mx-auto">
         <button
           type="button"
@@ -210,7 +238,7 @@ export function DressUpDuck() {
         >
           {t('dress.clear')}
         </button>
-        <SaveImage getSvg={getSvg} />
+        <SaveImage getSvg={getSvg} container={root} />
       </div>
       <div className="w-full min-w-0 space-y-4">
         <div>
@@ -239,9 +267,9 @@ export function DressUpDuck() {
               key={slot}
               type="button"
               role="tab"
-              id={`dress-tab-${slot}`}
+              id={`${uid}-tab-${slot}`}
               aria-selected={tab === slot}
-              aria-controls="dress-panel"
+              aria-controls={`${uid}-panel`}
               onClick={() => setTab(slot)}
               className={cn(
                 '-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm transition-colors',
@@ -257,8 +285,8 @@ export function DressUpDuck() {
         </div>
         <div
           role="tabpanel"
-          id="dress-panel"
-          aria-labelledby={`dress-tab-${tab}`}
+          id={`${uid}-panel`}
+          aria-labelledby={`${uid}-tab-${tab}`}
           className={
             view === 'images' ? 'grid grid-cols-[repeat(auto-fill,minmax(76px,1fr))] gap-2' : 'flex flex-wrap gap-2'
           }

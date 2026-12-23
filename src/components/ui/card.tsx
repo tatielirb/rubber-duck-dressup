@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 

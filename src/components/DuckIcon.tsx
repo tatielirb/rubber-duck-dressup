@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import { useId, type ComponentProps } from 'react'
 
 export function DuckIcon({ sleeping = false, ...props }: ComponentProps<'svg'> & { sleeping?: boolean }) {

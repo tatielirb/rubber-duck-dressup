@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import { useTranslation } from 'react-i18next'
 import { DuckIcon } from '@/components/DuckIcon'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'

@@ -1,19 +1,13 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { I18nextProvider } from 'react-i18next'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import i18n from '@/i18n'
 import pt from '@/locales/pt.json'
 import { DressUpDuck } from '@/components/DressUpDuck'
 
 const renderDuck = () =>
-  render(
-    <I18nextProvider i18n={i18n}>
-      <DressUpDuck />
-    </I18nextProvider>,
-  )
+  render(<DressUpDuck locale="pt" />)
 
-beforeEach(async () => {
-  await i18n.changeLanguage('pt')
+beforeEach(() => {
   sessionStorage.setItem('duck-outfit', '{}')
 })
 afterEach(() => {
