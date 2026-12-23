@@ -33,3 +33,9 @@ npm test
 
 Add an entry to `accessories` in `DuckAccessories.tsx` (id, slot, art) and its name under `dress.items` in the
 three locale files. The random outfit and the tests pick it up automatically.
+
+## Releases
+
+Pushing a tag like `v1.0.0` runs `.github/workflows/release.yml`, which builds a changelog from the labels of the merged
+pull requests (`feature`, `fix`, `hotfix`, `tests`, `refactor`, `documentation`, `chore`, `ci`) and creates the GitHub release.
+The workflow needs a repository secret named `GH_SECRET_TATI` (a token with permission to write releases).
