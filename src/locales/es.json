@@ -71,6 +71,9 @@
       "fan": "Abanico",
       "capybara": "Mini capibara"
     },
-    "extra": "Extras"
+    "extra": "Extras",
+    "view": "Vista",
+    "viewChips": "Texto",
+    "viewImages": "Imágenes"
   }
 }
