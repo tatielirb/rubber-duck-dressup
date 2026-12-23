@@ -1,0 +1,62 @@
+import { Popover } from 'radix-ui'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { imageFormats, saveDuckImage, type ImageFormat } from '@/lib/exportImage'
+
+export function SaveImage({ getSvg }: { getSvg: () => SVGSVGElement | null }) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  const save = async (format: ImageFormat) => {
+    const svg = getSvg()
+    if (!svg) return
+    setFailed(false)
+    try {
+      await saveDuckImage(svg, format)
+      setOpen(false)
+    } catch {
+      setFailed(true)
+    }
+  }
+
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger asChild>
+        <button type="button" className="hover:border-primary rounded-full border px-4 py-1.5 text-sm">
+          {t('dress.save.button')}
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          align="start"
+          sideOffset={8}
+          className="bg-card z-50 w-72 max-w-[calc(100vw-2rem)] rounded-lg border p-2 shadow-lg"
+        >
+          <p className="text-muted-foreground px-3 py-2 text-xs">{t('dress.save.hint')}</p>
+          <ul className="grid gap-1">
+            {imageFormats.map((format) => (
+              <li key={format.id}>
+                <button
+                  type="button"
+                  onClick={() => save(format)}
+                  className="hover:bg-alt focus-visible:outline-primary flex w-full cursor-pointer flex-col items-start rounded-md px-3 py-2 text-left focus-visible:outline-2"
+                >
+                  <span className="text-sm font-semibold">{t(`dress.save.formats.${format.id}.name`)}</span>
+                  <span className="text-muted-foreground text-xs">
+                    {t(`dress.save.formats.${format.id}.detail`)} · {format.width}×{format.height}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {failed && (
+            <p role="alert" className="text-foreground px-3 py-2 text-xs">
+              {t('dress.save.error')}
+            </p>
+          )}
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}

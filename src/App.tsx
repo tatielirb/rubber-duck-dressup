@@ -16,7 +16,7 @@ export default function App() {
           </span>
         </h1>
         <p className="text-muted-foreground mt-4 max-w-xl text-lg">{t('app.tagline')}</p>
-        <Card className="mx-auto mt-10 max-w-2xl">
+        <Card className="mx-auto mt-10 max-w-3xl">
           <DressUpDuck />
         </Card>
       </main>
