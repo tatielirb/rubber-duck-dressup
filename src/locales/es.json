@@ -74,6 +74,16 @@
     "extra": "Extras",
     "view": "Vista",
     "viewChips": "Texto",
-    "viewImages": "Imágenes"
+    "viewImages": "Imágenes",
+    "color": "Color del patito",
+    "colors": {
+      "yellow": "Amarillo",
+      "pink": "Rosa",
+      "blue": "Azul",
+      "purple": "Morado",
+      "green": "Verde",
+      "white": "Blanco",
+      "black": "Negro"
+    }
   }
 }

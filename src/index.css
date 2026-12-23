@@ -167,7 +167,10 @@
   }
 }
 
-/* No modo imagens o item aparece sozinho, sem a cabeça do patinho para esconder partes dele (ex.: fone de ouvido). */
 .item-bare [mask] {
   mask: none;
+}
+
+[data-dark-body] [data-accessory] {
+  filter: drop-shadow(0 0 0.5px #fff) drop-shadow(0 0 0.5px #fff);
 }

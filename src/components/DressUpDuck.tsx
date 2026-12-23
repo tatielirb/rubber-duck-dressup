@@ -4,6 +4,7 @@ import { accessories, slots, type Slot } from '@/components/DuckAccessories'
 import { AccessoryTile } from '@/components/AccessoryTile'
 import { DressDuck } from '@/components/DressDuck'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { duckColorIds, duckColors, type DuckColorId } from '@/lib/duckColors'
 import { cn } from '@/lib/utils'
 
 type View = 'chips' | 'images'
@@ -15,6 +16,17 @@ function readView(): View {
     return localStorage.getItem(viewKey) === 'chips' ? 'chips' : 'images'
   } catch {
     return 'images'
+  }
+}
+
+const colorKey = 'duck-color'
+
+function readColor(): DuckColorId {
+  try {
+    const saved = localStorage.getItem(colorKey)
+    return duckColorIds.find((id) => id === saved) ?? 'yellow'
+  } catch {
+    return 'yellow'
   }
 }
 
@@ -77,6 +89,7 @@ export function DressUpDuck() {
   const [bubble, setBubble] = useState(false)
   const [tab, setTab] = useState<Slot>('head')
   const [view, setView] = useState<View>(readView)
+  const [color, setColor] = useState<DuckColorId>(readColor)
 
   const changeView = (next: View) => {
     setView(next)
@@ -107,7 +120,17 @@ export function DressUpDuck() {
     change(next)
   }
 
-  const surprise = () => change(randomOutfit())
+  const changeColor = (next: DuckColorId) => {
+    setColor(next)
+    try {
+      localStorage.setItem(colorKey, next)
+    } catch {}
+  }
+
+  const surprise = () => {
+    change(randomOutfit())
+    changeColor(duckColorIds[Math.floor(Math.random() * duckColorIds.length)])
+  }
 
   const worn = accessories.filter((item) => outfit[item.slot] === item.id)
   const label = (id: string) => t(`dress.items.${id}`)
@@ -128,6 +151,7 @@ export function DressUpDuck() {
             className={cn('block size-full', hop > 0 && 'duck-hop')}
           >
             <DressDuck
+              colors={duckColors[color]}
               className="size-full overflow-visible"
               behind={worn
                 .filter((item) => item.behind)
@@ -148,6 +172,24 @@ export function DressUpDuck() {
           </span>
         </button>
       </div>
+      <ToggleGroup
+        type="single"
+        value={color}
+        aria-label={t('dress.color')}
+        onValueChange={(next) => next && changeColor(next as DuckColorId)}
+        className="gap-2 border-0"
+      >
+        {duckColorIds.map((id) => (
+          <ToggleGroupItem
+            key={id}
+            value={id}
+            aria-label={t(`dress.colors.${id}`)}
+            title={t(`dress.colors.${id}`)}
+            style={{ background: duckColors[id].body, borderColor: duckColors[id].edge }}
+            className="data-[state=on]:ring-primary data-[state=on]:ring-offset-card size-8 min-h-0 min-w-0 rounded-full border-2 data-[state=on]:ring-2 data-[state=on]:ring-offset-2 first:rounded-full last:rounded-full"
+          />
+        ))}
+      </ToggleGroup>
       <div className="w-full min-w-0 space-y-4">
         <div>
           <p className="font-heading text-xl font-bold">{t('dress.title')}</p>

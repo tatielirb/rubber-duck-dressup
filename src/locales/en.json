@@ -74,6 +74,16 @@
     "extra": "Extras",
     "view": "View",
     "viewChips": "Text",
-    "viewImages": "Images"
+    "viewImages": "Images",
+    "color": "Duck color",
+    "colors": {
+      "yellow": "Yellow",
+      "pink": "Pink",
+      "blue": "Blue",
+      "purple": "Purple",
+      "green": "Green",
+      "white": "White",
+      "black": "Black"
+    }
   }
 }

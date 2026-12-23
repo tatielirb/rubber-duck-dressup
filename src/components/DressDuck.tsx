@@ -1,26 +1,35 @@
 import type { ReactNode } from 'react'
+import { duckColors, type DuckColors } from '@/lib/duckColors'
 
 export function DressDuck({
   children,
   behind,
   className,
+  colors = duckColors.yellow,
 }: {
   children?: ReactNode
   behind?: ReactNode
   className?: string
+  colors?: DuckColors
 }) {
   return (
-    <svg data-duck viewBox="-6 -34 76 100" aria-hidden className={className}>
+    <svg
+      data-duck
+      data-dark-body={colors.eyeRing ? '' : undefined}
+      viewBox="-6 -34 76 100"
+      aria-hidden
+      className={className}
+    >
       {behind}
-      <g fill="#FFD60A" stroke="#D99A00" strokeWidth="1.5" strokeLinejoin="round">
+      <g fill={colors.body} stroke={colors.edge} strokeWidth="1.5" strokeLinejoin="round">
         <path d="M13 33C8 38 6 46 11 52C16 59 26 60 35 60C51 60 61 51 61 39C61 34 59 32 56 34C52 38 45 38 39 34Z" />
         <circle cx="25" cy="21" r="16" />
       </g>
-      <path d="M14 36C20 38 32 37 37 33L40 35L35 41H17Z" fill="#FFD60A" />
+      <path d="M14 36C20 38 32 37 37 33L40 35L35 41H17Z" fill={colors.body} />
       <path
         d="M33 43l-4 4 4 4M43 43l4 4-4 4M39.5 42l-3 10"
         fill="none"
-        stroke="#6B4200"
+        stroke={colors.mark}
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -33,11 +42,11 @@ export function DressDuck({
         strokeLinejoin="round"
       />
       <path d="M4 28.5C9 31 15 31 20 28.5" fill="none" stroke="#C95F00" strokeWidth="1.2" strokeLinecap="round" />
-      <circle cx="27" cy="17" r="3.1" fill="#1B1530" />
+      <circle cx="27" cy="17" r="3.1" fill="#1B1530" stroke={colors.eyeRing} strokeWidth="1" />
       <circle cx="26" cy="15.8" r="1.1" fill="#fff" />
-      <circle cx="14.5" cy="16.5" r="3.1" fill="#1B1530" />
+      <circle cx="14.5" cy="16.5" r="3.1" fill="#1B1530" stroke={colors.eyeRing} strokeWidth="1" />
       <circle cx="13.5" cy="15.3" r="1.1" fill="#fff" />
-      <path d="M32 9C35 11 37 14 37 17" fill="none" stroke="#FFF3A0" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M32 9C35 11 37 14 37 17" fill="none" stroke={colors.shine} strokeWidth="2.5" strokeLinecap="round" />
       {children}
       <g className="duck-birthday-hat" transform="rotate(-14 25 9)">
         <path d="M25 -13L35 9Q25 12 15 9Z" fill="#ff4d8d" stroke="#c2255c" strokeWidth="1.2" strokeLinejoin="round" />

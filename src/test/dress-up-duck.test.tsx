@@ -166,6 +166,66 @@ describe('modo de exibição', () => {
   })
 })
 
+describe('cor do patinho', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('oferece as 7 cores, começando no amarelo', () => {
+    renderDuck()
+    const colors = screen.getAllByRole('radio').filter((radio) => radio.getAttribute('title'))
+    expect(colors.map((radio) => radio.getAttribute('aria-label'))).toEqual([
+      'Amarelo',
+      'Rosa',
+      'Azul',
+      'Roxo',
+      'Verde',
+      'Branco',
+      'Preto',
+    ])
+    expect(screen.getByRole('radio', { name: 'Amarelo' }).getAttribute('aria-checked')).toBe('true')
+  })
+
+  it('pinta o patinho e lembra a cor escolhida', () => {
+    const { container } = renderDuck()
+    const body = () => container.querySelector('[data-duck] g')?.getAttribute('fill')
+    expect(body()).toBe('#FFD60A')
+    fireEvent.click(screen.getByRole('radio', { name: 'Rosa' }))
+    expect(body()).toBe('#FF9CC8')
+    expect(localStorage.getItem('duck-color')).toBe('pink')
+    cleanup()
+    const again = renderDuck()
+    expect(again.container.querySelector('[data-duck] g')?.getAttribute('fill')).toBe('#FF9CC8')
+  })
+
+  it('ignora uma cor guardada que não existe', () => {
+    localStorage.setItem('duck-color', 'preto')
+    renderDuck()
+    expect(screen.getByRole('radio', { name: 'Amarelo' }).getAttribute('aria-checked')).toBe('true')
+  })
+
+  it('o Surpreenda-me também sorteia a cor', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99)
+    renderDuck()
+    fireEvent.click(screen.getByRole('button', { name: 'Surpreenda-me' }))
+    expect(localStorage.getItem('duck-color')).toBe('black')
+  })
+
+  it('no patinho preto os itens ganham contorno claro', () => {
+    const { container } = renderDuck()
+    expect(container.querySelector('[data-dark-body]')).toBeNull()
+    fireEvent.click(screen.getByRole('radio', { name: 'Preto' }))
+    expect(container.querySelector('[data-duck][data-dark-body]')).not.toBeNull()
+  })
+
+  it('todas as cores têm nome em português, inglês e espanhol', async () => {
+    const { duckColorIds } = await import('@/lib/duckColors')
+    const en = (await import('@/locales/en.json')).default
+    const es = (await import('@/locales/es.json')).default
+    for (const id of duckColorIds) {
+      for (const messages of [pt, en, es]) expect(messages.dress.colors).toHaveProperty(id)
+    }
+  })
+})
+
 describe('acessórios', () => {
   it('todos têm nome em português, inglês e espanhol', async () => {
     const { accessories } = await import('@/components/DuckAccessories')
