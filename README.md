@@ -39,3 +39,9 @@ three locale files. The random outfit and the tests pick it up automatically.
 Pushing a tag like `v1.0.0` runs `.github/workflows/release.yml`, which builds a changelog from the labels of the merged
 pull requests (`feature`, `fix`, `hotfix`, `tests`, `refactor`, `documentation`, `chore`, `ci`) and creates the GitHub release.
 The workflow needs a repository secret named `GH_SECRET_TATI` (a token with permission to write releases).
+
+## Hosting under a subpath
+
+The app is built to be served at `/rubber-duck-dress-up/` (`base` in `vite.config.ts`), because it is exposed on the
+portfolio domain through a Vercel rewrite. `vercel.json` maps `/rubber-duck-dress-up/*` back to `/*`, so the
+standalone deployment keeps working too. In development the app is at `http://localhost:5173/rubber-duck-dress-up/`.
