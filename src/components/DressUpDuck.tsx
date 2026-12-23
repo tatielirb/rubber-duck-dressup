@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { accessories, slots, type Slot } from '@/components/accessories'
 import { AccessoryTile } from '@/components/AccessoryTile'
 import { DressDuck } from '@/components/DressDuck'
+import { SaveImage } from '@/components/SaveImage'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { duckColorIds, duckColors, type DuckColorId } from '@/lib/duckColors'
 import { cn } from '@/lib/utils'
@@ -132,12 +133,15 @@ export function DressUpDuck() {
     changeColor(duckColorIds[Math.floor(Math.random() * duckColorIds.length)])
   }
 
+  const duckBox = useRef<HTMLDivElement>(null)
+  const getSvg = () => duckBox.current?.querySelector<SVGSVGElement>('svg[data-duck]') ?? null
+
   const worn = accessories.filter((item) => outfit[item.slot] === item.id)
   const label = (id: string) => t(`dress.items.${id}`)
 
   return (
     <div className="flex flex-col items-center gap-8">
-      <div className="relative mx-auto">
+      <div ref={duckBox} className="relative mx-auto">
         <button
           type="button"
           aria-label={t('dress.poke')}
@@ -190,6 +194,24 @@ export function DressUpDuck() {
           />
         ))}
       </ToggleGroup>
+      <div className="flex flex-wrap justify-center gap-2">
+        <button
+          type="button"
+          onClick={surprise}
+          className="hover:border-primary rounded-full border px-4 py-1.5 text-sm"
+        >
+          {t('dress.surprise')}
+        </button>
+        <button
+          type="button"
+          onClick={() => change({})}
+          disabled={!worn.length}
+          className="hover:border-primary rounded-full border px-4 py-1.5 text-sm disabled:opacity-40"
+        >
+          {t('dress.clear')}
+        </button>
+        <SaveImage getSvg={getSvg} />
+      </div>
       <div className="w-full min-w-0 space-y-4">
         <div>
           <p className="font-heading text-xl font-bold">{t('dress.title')}</p>
@@ -269,23 +291,6 @@ export function DressUpDuck() {
                 </button>
               ),
             )}
-        </div>
-        <div className="flex flex-wrap gap-2 pt-1">
-          <button
-            type="button"
-            onClick={surprise}
-            className="hover:border-primary rounded-full border px-4 py-1.5 text-sm"
-          >
-            {t('dress.surprise')}
-          </button>
-          <button
-            type="button"
-            onClick={() => change({})}
-            disabled={!worn.length}
-            className="hover:border-primary rounded-full border px-4 py-1.5 text-sm disabled:opacity-40"
-          >
-            {t('dress.clear')}
-          </button>
         </div>
       </div>
     </div>

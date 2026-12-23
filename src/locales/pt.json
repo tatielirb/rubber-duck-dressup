@@ -19,6 +19,43 @@
     "clear": "Limpar",
     "poke": "Clique no patinho",
     "quack": "Quá!",
+    "extra": "Extras",
+    "view": "Exibição",
+    "viewChips": "Texto",
+    "viewImages": "Imagens",
+    "color": "Cor do patinho",
+    "colors": {
+      "yellow": "Amarelo",
+      "pink": "Rosa",
+      "blue": "Azul",
+      "purple": "Roxo",
+      "green": "Verde",
+      "white": "Branco",
+      "black": "Preto"
+    },
+    "save": {
+      "button": "Salvar imagem",
+      "hint": "O fundo segue o tema que você está vendo (escuro ou claro).",
+      "error": "Não deu para gerar a imagem. Tente de novo.",
+      "formats": {
+        "avatar": {
+          "name": "Avatar",
+          "detail": "Quadrado 1:1"
+        },
+        "feed": {
+          "name": "Feed (Instagram)",
+          "detail": "Retrato 4:5"
+        },
+        "story": {
+          "name": "Story (Instagram)",
+          "detail": "Vertical 9:16"
+        },
+        "wide": {
+          "name": "Horizontal",
+          "detail": "X, LinkedIn e Facebook"
+        }
+      }
+    },
     "items": {
       "bow": "Laço",
       "crown": "Coroa",
@@ -77,20 +114,6 @@
       "skate": "Skate",
       "fan": "Leque",
       "capybara": "Mini capivara"
-    },
-    "extra": "Extras",
-    "view": "Exibição",
-    "viewChips": "Texto",
-    "viewImages": "Imagens",
-    "color": "Cor do patinho",
-    "colors": {
-      "yellow": "Amarelo",
-      "pink": "Rosa",
-      "blue": "Azul",
-      "purple": "Roxo",
-      "green": "Verde",
-      "white": "Branco",
-      "black": "Preto"
     }
   }
 }
