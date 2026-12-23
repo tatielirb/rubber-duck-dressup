@@ -23,7 +23,7 @@ export default function App() {
       <footer className="text-muted-foreground border-t py-8 text-center text-sm">
         <p>
           {t('app.footer')}{' '}
-          <a className="text-primary underline" href="https://tatielirb.github.io">
+          <a className="text-primary underline" href="https://www.tatielirb.com.br/">
             {t('app.portfolio')}
           </a>
         </p>
