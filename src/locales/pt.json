@@ -74,6 +74,16 @@
     "extra": "Extras",
     "view": "Exibição",
     "viewChips": "Texto",
-    "viewImages": "Imagens"
+    "viewImages": "Imagens",
+    "color": "Cor do patinho",
+    "colors": {
+      "yellow": "Amarelo",
+      "pink": "Rosa",
+      "blue": "Azul",
+      "purple": "Roxo",
+      "green": "Verde",
+      "white": "Branco",
+      "black": "Preto"
+    }
   }
 }
