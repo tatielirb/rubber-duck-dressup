@@ -228,7 +228,7 @@ describe('cor do patinho', () => {
 
 describe('acessórios', () => {
   it('todos têm nome em português, inglês e espanhol', async () => {
-    const { accessories } = await import('@/components/DuckAccessories')
+    const { accessories } = await import('@/components/accessories')
     const en = (await import('@/locales/en.json')).default
     const es = (await import('@/locales/es.json')).default
 
@@ -240,7 +240,7 @@ describe('acessórios', () => {
   })
 
   it('não repete identificadores', async () => {
-    const { accessories } = await import('@/components/DuckAccessories')
+    const { accessories } = await import('@/components/accessories')
     const ids = accessories.map((item) => item.id)
     expect(new Set(ids).size).toBe(ids.length)
   })

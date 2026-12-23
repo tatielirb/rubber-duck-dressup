@@ -32,4 +32,10 @@ describe('página', () => {
     expect(document.documentElement.classList.contains('light')).toBe(false)
     expect(localStorage.getItem('theme')).toBe('dark')
   })
+
+  it('o rodapé leva ao portfólio no domínio próprio', () => {
+    render(<App />)
+    const link = screen.getByRole('link', { name: 'Ver portfólio' })
+    expect(link.getAttribute('href')).toBe('https://www.tatielirb.com.br/')
+  })
 })

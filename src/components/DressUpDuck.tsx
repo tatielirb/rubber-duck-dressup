@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { accessories, slots, type Slot } from '@/components/DuckAccessories'
+import { accessories, slots, type Slot } from '@/components/accessories'
 import { AccessoryTile } from '@/components/AccessoryTile'
 import { DressDuck } from '@/components/DressDuck'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
