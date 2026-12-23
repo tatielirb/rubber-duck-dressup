@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import { useTranslation } from 'react-i18next'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { languages, setLanguage, type Language } from '@/i18n'

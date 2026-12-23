@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 export type FormatId = 'avatar' | 'feed' | 'story' | 'wide'
 
 export type ImageFormat = {
@@ -86,7 +87,8 @@ export async function renderDuckPng(svg: SVGSVGElement, format: ImageFormat): Pr
   if (!context) throw new Error('canvas indisponível')
 
   // O fundo acompanha o tema que a pessoa está vendo (escuro ou claro).
-  context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--background').trim() || '#0b0b14'
+  const themeRoot = svg.closest('.rdd') ?? document.documentElement
+  context.fillStyle = getComputedStyle(themeRoot).getPropertyValue('--background').trim() || '#0b0b14'
   context.fillRect(0, 0, canvas.width, canvas.height)
   context.drawImage(image, rect.x, rect.y, rect.width, rect.height)
 

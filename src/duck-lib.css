@@ -1,0 +1,101 @@
+/* © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0. */
+/*
+ * Estilos da biblioteca. Tudo vale só dentro de `.rdd` (a raiz do componente), então o CSS do site que usa
+ * o pacote não é alterado e não precisa do Tailwind. As cores são variáveis e podem ser trocadas no site.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme' layer(theme);
+@import 'tailwindcss/utilities' layer(utilities) source(none);
+@import './components/duck.css';
+
+@source './components/{DressUpDuck,SaveImage,AccessoryTile,DressDuck}.tsx';
+@source './components/ui';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-alt: var(--alt);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-highlight: var(--highlight);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --font-heading: var(--duck-heading-font, inherit);
+
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+.rdd {
+  --font-heading: var(--duck-heading-font, inherit);
+  --background: #0b0b14;
+  --card: #14142a;
+  --alt: #0f0f1e;
+  --border: #3a3a5c;
+  --input: #8383ad;
+  --foreground: #f2f2fa;
+  --muted-foreground: #b4b4ce;
+  --primary: #7db0ff;
+  --highlight: #bca4ff;
+  --primary-foreground: #0b0b14;
+}
+
+.light .rdd,
+.rdd.light,
+[data-theme='light'] .rdd {
+  --background: #fafaff;
+  --card: #ffffff;
+  --alt: #f1f1fb;
+  --border: #b9b9d4;
+  --input: #6a6a92;
+  --foreground: #14142a;
+  --muted-foreground: #4a4a68;
+  --primary: #1f5fd1;
+  --highlight: #6b3fd4;
+  --primary-foreground: #ffffff;
+}
+
+@layer base {
+  .rdd,
+  .rdd *,
+  .rdd *::before,
+  .rdd *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--border);
+  }
+
+  .rdd {
+    color: var(--foreground);
+    line-height: 1.5;
+  }
+
+  .rdd button {
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .rdd button:disabled {
+    cursor: default;
+  }
+
+  .rdd ul {
+    list-style: none;
+  }
+
+  .rdd svg {
+    display: block;
+  }
+
+  .rdd :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+}

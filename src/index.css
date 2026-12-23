@@ -1,4 +1,6 @@
+/* © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0. */
 @import 'tailwindcss';
+@import './components/duck.css';
 
 @custom-variant light (&:where(.light, .light *));
 
@@ -75,102 +77,8 @@
   }
 }
 
-/* O chapéu de aniversário do patinho só aparece no dia 21 de março e some quando há item na cabeça. */
-.duck-birthday-hat {
-  display: none;
-}
-
-[data-birthday] [data-duck] {
-  overflow: visible;
-}
-
-[data-birthday] .duck-birthday-hat {
-  display: block;
-}
-
-[data-dressed] .duck-birthday-hat {
-  display: none;
-}
-
-.duck-quack {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  margin-bottom: 10px;
-  translate: -50% 0;
-  white-space: nowrap;
-  border: 2px solid #6b4200;
-  border-radius: 999px;
-  background: #ffd60a;
-  padding: 0.3rem 0.9rem;
-  color: #1b1530;
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 4px 0 #d99a00;
-}
-
-.duck-quack::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  width: 12px;
-  height: 12px;
-  margin-top: -7px;
-  translate: -50% 0;
-  rotate: 45deg;
-  border-right: 2px solid #6b4200;
-  border-bottom: 2px solid #6b4200;
-  background: #ffd60a;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-
-  .duck-quack {
-    animation: quack 0.45s both;
-  }
-
-  .duck-hop {
-    animation: hop 0.5s ease-out;
-    transform-origin: 50% 100%;
-  }
-}
-
-@keyframes quack {
-  from {
-    opacity: 0;
-    transform: scale(0.3) rotate(-14deg);
-  }
-
-  60% {
-    transform: scale(1.18) rotate(5deg);
-  }
-
-  to {
-    transform: scale(1) rotate(-3deg);
-  }
-}
-
-@keyframes hop {
-  30% {
-    transform: translateY(-14px) scale(0.97, 1.04);
-  }
-
-  60% {
-    transform: translateY(0) scale(1.05, 0.94);
-  }
-}
-
-.item-bare [mask] {
-  mask: none;
-}
-
-[data-dark-body] [data-accessory] {
-  filter: drop-shadow(0 0 0.5px #fff) drop-shadow(0 0 0.5px #fff);
 }

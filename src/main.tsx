@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import '@fontsource-variable/inter'
 import '@fontsource-variable/space-grotesk'
 import { StrictMode } from 'react'

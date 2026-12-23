@@ -1,10 +1,18 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import { Popover } from 'radix-ui'
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import { imageFormats, saveDuckImage, type ImageFormat } from '@/lib/exportImage'
+import { useDuckText } from '@/lib/text'
 
-export function SaveImage({ getSvg }: { getSvg: () => SVGSVGElement | null }) {
-  const { t } = useTranslation()
+export function SaveImage({
+  getSvg,
+  container,
+}: {
+  getSvg: () => SVGSVGElement | null
+  /** Onde o menu é desenhado. Precisa estar dentro do componente para herdar as cores do tema. */
+  container?: HTMLElement | null
+}) {
+  const t = useDuckText()
   const [open, setOpen] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -27,7 +35,7 @@ export function SaveImage({ getSvg }: { getSvg: () => SVGSVGElement | null }) {
           {t('dress.save.button')}
         </button>
       </Popover.Trigger>
-      <Popover.Portal>
+      <Popover.Portal container={container}>
         <Popover.Content
           align="start"
           sideOffset={8}

@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 export type DuckColors = { body: string; edge: string; shine: string; mark: string; eyeRing?: string }
 
 export const duckColors = {

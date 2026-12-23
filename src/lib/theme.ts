@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import { useCallback, useSyncExternalStore } from 'react'
 
 export type Theme = 'dark' | 'light'

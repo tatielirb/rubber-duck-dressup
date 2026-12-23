@@ -1,3 +1,4 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 export const rad = (deg: number) => (deg * Math.PI) / 180
 
 export const bezier = (

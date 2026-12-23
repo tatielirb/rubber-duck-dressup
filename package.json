@@ -1,8 +1,49 @@
 {
-  "name": "rubber-duck-dressup",
+  "name": "@tatielirb/rubber-duck-dressup",
   "version": "0.1.0",
-  "private": true,
+  "description": "A React component to dress up a rubber duck with 50+ accessories, pick its color and save it as an image.",
+  "keywords": [
+    "react",
+    "rubber-duck",
+    "dress-up",
+    "avatar",
+    "component",
+    "svg",
+    "tailwindcss"
+  ],
+  "homepage": "https://www.tatielirb.com.br/rubber-duck-dress-up",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tatielirb/rubber-duck-dressup.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tatielirb/rubber-duck-dressup/issues"
+  },
+  "author": "Tatieli Ramos (https://www.tatielirb.com.br)",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./style.css": "./dist-lib/style.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist-lib",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20.9.0"
   },
@@ -13,22 +54,24 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:lib": "vite build -c vite.lib.config.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build:lib"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.2",
-    "@fontsource-variable/space-grotesk": "^5.3.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "i18next": "^27.2.16",
     "radix-ui": "^1.9.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-i18next": "^18.0.4",
     "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
@@ -39,12 +82,17 @@
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
+    "i18next": "^27.2.16",
     "jsdom": "^29.1.1",
     "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.4",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "vite": "^8.4.5",
+    "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
   }
 }

@@ -1,10 +1,11 @@
+// © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
 import { useTranslation } from 'react-i18next'
 import { DressUpDuck } from '@/components/DressUpDuck'
 import { Header } from '@/components/Header'
 import { Card } from '@/components/ui/card'
 
 export default function App() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <>
@@ -17,7 +18,7 @@ export default function App() {
         </h1>
         <p className="text-muted-foreground mt-4 max-w-xl text-lg">{t('app.tagline')}</p>
         <Card className="mx-auto mt-10 max-w-3xl">
-          <DressUpDuck />
+          <DressUpDuck locale={i18n.language} />
         </Card>
       </main>
       <footer className="text-muted-foreground border-t py-8 text-center text-sm">
