@@ -45,3 +45,12 @@ The workflow needs a repository secret named `GH_SECRET_TATI` (a token with perm
 The app is built to be served at `/rubber-duck-dress-up/` (`base` in `vite.config.ts`), because it is exposed on the
 portfolio domain through a Vercel rewrite. `vercel.json` maps `/rubber-duck-dress-up/*` back to `/*`, so the
 standalone deployment keeps working too. In development the app is at `http://localhost:5173/rubber-duck-dress-up/`.
+
+## Publishing to production
+
+Production on Vercel is deployed from the `release` branch (the Production Branch in the Vercel project), not from `main`.
+
+- Pull requests and merges into `main` only create preview deployments.
+- To publish, create a version tag from an up-to-date `main`, for example `git tag -a v1.1.0 -m "v1.1.0"` and `git push origin v1.1.0`.
+- The tag runs two workflows: `release.yml` creates the GitHub release with the changelog, and `deploy-release.yml` moves the `release` branch to the tagged commit, which makes Vercel deploy it to production.
+- Never open pull requests into `release` or commit to it. To roll back, point `release` at an older tag.
