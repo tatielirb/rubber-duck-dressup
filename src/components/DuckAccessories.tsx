@@ -3,6 +3,79 @@ import type { ReactNode } from 'react'
 export type Slot = 'head' | 'face' | 'neck' | 'extra'
 type Accessory = { id: string; slot: Slot; art: ReactNode; behind?: boolean }
 
+type KittenLook = {
+  fur: string
+  edge: string
+  earInner: string
+  muzzle: string
+  eye: string
+  nose: string
+  stripe?: string
+}
+
+function Kitten({ fur, edge, earInner, muzzle, eye, nose, stripe }: KittenLook) {
+  return (
+    <g transform="translate(-5 36)" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M16.5 22Q23.6 22 22.4 14.4" fill="none" stroke={edge} strokeWidth="4" />
+      <path d="M16.5 22Q23.6 22 22.4 14.4" fill="none" stroke={fur} strokeWidth="2.4" />
+      <ellipse cx="11" cy="18" rx="6.8" ry="6.2" fill={fur} stroke={edge} strokeWidth="0.9" />
+      <ellipse cx="11" cy="19.4" rx="3.6" ry="4" fill={muzzle} opacity="0.85" />
+      <ellipse cx="8" cy="23.4" rx="2.3" ry="1.3" fill={fur} stroke={edge} strokeWidth="0.8" />
+      <ellipse cx="14" cy="23.4" rx="2.3" ry="1.3" fill={fur} stroke={edge} strokeWidth="0.8" />
+      {stripe && (
+        <g fill="none" stroke={stripe} strokeWidth="1">
+          <path d="M5.2 15.6Q7 16.2 7.6 17.8M5 19Q6.8 19.4 7.4 20.8M16.8 15.6Q15 16.2 14.4 17.8M17 19Q15.2 19.4 14.6 20.8" />
+        </g>
+      )}
+      <path d="M4.2 5L4.4 -1.4L9.4 2.2Z" fill={fur} stroke={edge} strokeWidth="0.9" />
+      <path d="M17.8 5L17.6 -1.4L12.6 2.2Z" fill={fur} stroke={edge} strokeWidth="0.9" />
+      <path d="M5.6 3.4L5.7 0.4L7.8 2.2Z" fill={earInner} />
+      <path d="M16.4 3.4L16.3 0.4L14.2 2.2Z" fill={earInner} />
+      <ellipse cx="11" cy="8" rx="7.8" ry="6.6" fill={fur} stroke={edge} strokeWidth="0.9" />
+      {stripe && (
+        <g fill="none" stroke={stripe} strokeWidth="1">
+          <path d="M9.4 2.2V4.4M11 1.8V4.2M12.6 2.2V4.4M3.5 7.4Q5 7.6 5.6 8.8M18.5 7.4Q17 7.6 16.4 8.8" />
+        </g>
+      )}
+      <ellipse cx="11" cy="10.6" rx="3.6" ry="2.5" fill={muzzle} />
+      <circle cx="7.9" cy="8" r="1.7" fill={eye} stroke="#1b1530" strokeWidth="0.5" />
+      <circle cx="14.1" cy="8" r="1.7" fill={eye} stroke="#1b1530" strokeWidth="0.5" />
+      <circle cx="7.9" cy="8.1" r="1" fill="#1b1530" />
+      <circle cx="14.1" cy="8.1" r="1" fill="#1b1530" />
+      <circle cx="7.4" cy="7.5" r="0.5" fill="#fff" />
+      <circle cx="13.6" cy="7.5" r="0.5" fill="#fff" />
+      <path d="M10 9.8H12L11 10.9Z" fill={nose} />
+      <path d="M11 10.9Q10.2 12 9.2 11.6M11 10.9Q11.8 12 12.8 11.6" fill="none" stroke="#5c3a17" strokeWidth="0.5" />
+      <ellipse cx="5.4" cy="10.4" rx="1.3" ry="0.8" fill="#ff8fab" opacity="0.55" />
+      <ellipse cx="16.6" cy="10.4" rx="1.3" ry="0.8" fill="#ff8fab" opacity="0.55" />
+      <path d="M3.2 9.8L0.4 9.2M3.2 11L0.6 11.6M18.8 9.8L21.6 9.2M18.8 11L21.4 11.6" fill="none" stroke="#adb5bd" strokeWidth="0.4" />
+    </g>
+  )
+}
+
+const kittens: Record<string, KittenLook> = {
+  blackcat: { fur: '#343a40', edge: '#0b0b0f', earInner: '#ff8fab', muzzle: '#495057', eye: '#ffd43b', nose: '#ff8fab' },
+  orangecat: {
+    fur: '#ffa94d',
+    edge: '#d9480f',
+    earInner: '#ffc9c9',
+    muzzle: '#ffe8cc',
+    eye: '#8ce99a',
+    nose: '#ff8fab',
+    stripe: '#f08c00',
+  },
+  whitecat: { fur: '#ffffff', edge: '#adb5bd', earInner: '#ffc9d9', muzzle: '#f8f9fa', eye: '#74c0fc', nose: '#ff8fab' },
+  tabbycat: {
+    fur: '#b08968',
+    edge: '#6f4e37',
+    earInner: '#ffc9c9',
+    muzzle: '#f1e3d3',
+    eye: '#ffd43b',
+    nose: '#ff8fab',
+    stripe: '#6f4e37',
+  },
+}
+
 const flowerColors = ['#ff8fb8', '#ffffff', '#c9b6ff', '#ff8fb8', '#ffffff']
 const flowerSpots = [
   [11.1, 13],
@@ -766,7 +839,7 @@ export const accessories: Accessory[] = [
     id: 'knife',
     slot: 'extra',
     art: (
-      <g transform="rotate(-20 12 50)" strokeLinejoin="round">
+      <g transform="translate(8 -6) rotate(-80 12.5 54.5) translate(25 0) scale(-1 1)" strokeLinejoin="round">
         <path d="M9 34Q16 36 16 50H9Z" fill="#e9ecef" stroke="#868e96" strokeWidth="1" />
         <path d="M11 38Q13.6 40 13.6 48" fill="none" stroke="#fff" strokeWidth="1" strokeLinecap="round" />
         <rect x="9" y="50" width="7" height="9" rx="2" fill="#8d5524" stroke="#5c3a17" strokeWidth="1" />
@@ -949,6 +1022,26 @@ export const accessories: Accessory[] = [
     ),
   },
   {
+    id: 'emo',
+    slot: 'head',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M5.5 25C3 17 8 3 25 2.5C36 3 43 10 41.5 21C41.2 23 40.6 24.5 39.5 25.5Q36 22 35.5 14L32.5 9.5C27 9 20 11.5 16.5 18.5C14.5 22 10 24 5.5 25Z"
+          fill="#1f1b2e"
+          stroke="#0b0a12"
+          strokeWidth="1"
+        />
+        <path d="M29 7.8Q21 10 15.5 17.5" fill="none" stroke="#e64980" strokeWidth="1.9" />
+        <g fill="none" stroke="#5b5480" strokeWidth="0.9">
+          <path d="M31 5Q20 5.5 11 14" />
+          <path d="M24 4Q14 5.5 8 12.5" />
+          <path d="M38 7Q40.5 12 38.5 18" />
+        </g>
+      </g>
+    ),
+  },
+  {
     id: 'bunny',
     slot: 'head',
     art: (
@@ -1110,6 +1203,97 @@ export const accessories: Accessory[] = [
         <rect x="14.2" y="2.6" width="3" height="1.6" rx="0.6" fill="#ffd43b" stroke="#d99a00" strokeWidth="0.5" />
       </g>
     ),
+  },
+  {
+    id: 'gamepad',
+    slot: 'extra',
+    art: (
+      <g transform="translate(-3 43) rotate(-8 9 6)" strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M4 1.5H16C19 1.5 20.5 4 20.5 7.5C20.5 10.5 19.5 12 17.8 12C16.3 12 15.6 10.8 14.8 9.2H5.2C4.4 10.8 3.7 12 2.2 12C0.5 12 -0.5 10.5 -0.5 7.5C-0.5 4 1 1.5 4 1.5Z"
+          fill="#495057"
+          stroke="#212529"
+          strokeWidth="1"
+        />
+        <path d="M3.7 3.6H5.3V5.4H7.1V7H5.3V8.8H3.7V7H1.9V5.4H3.7Z" fill="#f1f3f5" stroke="#212529" strokeWidth="0.4" />
+        <circle cx="15.5" cy="4.4" r="1" fill="#ff6b6b" />
+        <circle cx="17.6" cy="6.3" r="1" fill="#4dabf7" />
+        <circle cx="15.5" cy="8.2" r="1" fill="#69db7c" />
+        <circle cx="13.4" cy="6.3" r="1" fill="#ffd43b" />
+        <circle cx="8" cy="8.3" r="1.5" fill="#212529" stroke="#adb5bd" strokeWidth="0.6" />
+        <circle cx="12" cy="8.3" r="1.5" fill="#212529" stroke="#adb5bd" strokeWidth="0.6" />
+        <circle cx="10" cy="4.2" r="0.6" fill="#ced4da" />
+      </g>
+    ),
+  },
+  {
+    id: 'guitar',
+    slot: 'extra',
+    art: (
+      <g transform="translate(13 29) rotate(30) scale(0.95)" strokeLinejoin="round" strokeLinecap="round">
+        <rect x="-12.5" y="5" width="6.8" height="6" rx="1.4" fill="#1f140a" stroke="#0b0705" strokeWidth="0.6" />
+        <rect x="-11.4" y="6.6" width="4.6" height="0.9" rx="0.45" fill="#6b5a3a" />
+        <rect x="-11.4" y="8.5" width="4.6" height="0.9" rx="0.45" fill="#6b5a3a" />
+        <g fill="#f1e3b5" stroke="#8d7b4a" strokeWidth="0.3">
+          <circle cx="-11" cy="4.2" r="0.8" />
+          <circle cx="-9.1" cy="4.2" r="0.8" />
+          <circle cx="-7.2" cy="4.2" r="0.8" />
+          <circle cx="-11" cy="11.8" r="0.8" />
+          <circle cx="-9.1" cy="11.8" r="0.8" />
+          <circle cx="-7.2" cy="11.8" r="0.8" />
+        </g>
+        <path
+          d="M13 3.6C15 2.9 17.4 2.9 19 3.7C21 4.7 22 4.6 23.8 4.4C26 4 27.2 0.7 30.6 0.8C34 1 35.4 4.6 35.4 8C35.4 11.4 34 15 30.6 15.2C27.2 15.3 26 12 23.8 11.6C22 11.4 21 11.3 19 12.3C17.4 13.1 15 13.1 13 12.4Z"
+          fill="#e0a96d"
+          stroke="#8d5524"
+          strokeWidth="1"
+        />
+        <path
+          d="M13 3.6C15 2.9 17.4 2.9 19 3.7C21 4.7 22 4.6 23.8 4.4C26 4 27.2 0.7 30.6 0.8C34 1 35.4 4.6 35.4 8C35.4 11.4 34 15 30.6 15.2C27.2 15.3 26 12 23.8 11.6C22 11.4 21 11.3 19 12.3C17.4 13.1 15 13.1 13 12.4Z"
+          transform="translate(1.7 0.8) scale(0.93 0.9)"
+          fill="none"
+          stroke="#f6dcb4"
+          strokeWidth="0.5"
+        />
+        <path d="M-5.8 6.7H13L20.5 6.1V9.9L13 9.3H-5.8Z" fill="#1b1209" stroke="#0b0705" strokeWidth="0.6" />
+        <path
+          d="M-3.8 6.7V9.3M-1.8 6.7V9.3M0 6.7V9.3M1.8 6.7V9.3M3.6 6.7V9.3M5.4 6.7V9.3M7.2 6.7V9.3M9 6.7V9.3M10.8 6.7V9.3M12.4 6.7V9.3M14.8 6.6V9.4M17 6.4V9.6"
+          stroke="#b9a77c"
+          strokeWidth="0.35"
+        />
+        <circle cx="25" cy="8" r="3.6" fill="none" stroke="#8d5524" strokeWidth="1" />
+        <circle cx="25" cy="8" r="3" fill="none" stroke="#f6dcb4" strokeWidth="0.45" strokeDasharray="0.6 0.5" />
+        <circle cx="25" cy="8" r="2.4" fill="#1f140a" />
+        <rect x="30.4" y="5.8" width="2" height="4.4" rx="0.5" fill="#1f140a" />
+        <rect x="31.1" y="6.1" width="0.5" height="3.8" fill="#f1f3f5" />
+        <path
+          d="M-5.8 7.1H30.8M-5.8 7.5H30.8M-5.8 7.9H30.8M-5.8 8.3H30.8M-5.8 8.7H30.8M-5.8 9.1H30.8"
+          stroke="#d5d9de"
+          strokeWidth="0.2"
+          opacity="0.85"
+        />
+      </g>
+    ),
+  },
+  {
+    id: 'blackcat',
+    slot: 'extra',
+    art: <Kitten {...kittens.blackcat} />,
+  },
+  {
+    id: 'orangecat',
+    slot: 'extra',
+    art: <Kitten {...kittens.orangecat} />,
+  },
+  {
+    id: 'whitecat',
+    slot: 'extra',
+    art: <Kitten {...kittens.whitecat} />,
+  },
+  {
+    id: 'tabbycat',
+    slot: 'extra',
+    art: <Kitten {...kittens.tabbycat} />,
   },
   {
     id: 'capybara',
