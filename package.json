@@ -1,6 +1,6 @@
 {
   "name": "@tatielirb/rubber-duck-dressup",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "A React component to dress up a rubber duck with 50+ accessories, pick its color and save it as an image.",
   "keywords": [
     "react",
@@ -84,6 +84,7 @@
     "globals": "^17.15.1",
     "i18next": "^27.2.16",
     "jsdom": "^29.1.1",
+    "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
