@@ -1,22 +1,22 @@
 /* © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0. */
 /* O chapéu de aniversário do patinho só aparece no dia 21 de março e some quando há item na cabeça. */
-.duck-birthday-hat {
+.rdd .duck-birthday-hat {
   display: none;
 }
 
-[data-birthday] [data-duck] {
+[data-birthday] .rdd [data-duck] {
   overflow: visible;
 }
 
-[data-birthday] .duck-birthday-hat {
+[data-birthday] .rdd .duck-birthday-hat {
   display: block;
 }
 
-[data-dressed] .duck-birthday-hat {
+.rdd [data-dressed] .duck-birthday-hat {
   display: none;
 }
 
-.duck-quack {
+.rdd .duck-quack {
   position: absolute;
   bottom: 100%;
   left: 50%;
@@ -28,7 +28,7 @@
   background: #ffd60a;
   padding: 0.3rem 0.9rem;
   color: #1b1530;
-  font-family: var(--font-heading);
+  font-family: var(--duck-heading-font, inherit);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -36,7 +36,7 @@
   box-shadow: 0 4px 0 #d99a00;
 }
 
-.duck-quack::after {
+.rdd .duck-quack::after {
   content: '';
   position: absolute;
   top: 100%;
@@ -52,17 +52,17 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .duck-quack {
-    animation: quack 0.45s both;
+  .rdd .duck-quack {
+    animation: rdd-quack 0.45s both;
   }
 
-  .duck-hop {
-    animation: hop 0.5s ease-out;
+  .rdd .duck-hop {
+    animation: rdd-hop 0.5s ease-out;
     transform-origin: 50% 100%;
   }
 }
 
-@keyframes quack {
+@keyframes rdd-quack {
   from {
     opacity: 0;
     transform: scale(0.3) rotate(-14deg);
@@ -77,7 +77,7 @@
   }
 }
 
-@keyframes hop {
+@keyframes rdd-hop {
   30% {
     transform: translateY(-14px) scale(0.97, 1.04);
   }
@@ -87,10 +87,10 @@
   }
 }
 
-.item-bare [mask] {
+.rdd .item-bare [mask] {
   mask: none;
 }
 
-[data-dark-body] [data-accessory] {
+.rdd [data-dark-body] [data-accessory] {
   filter: drop-shadow(0 0 0.5px #fff) drop-shadow(0 0 0.5px #fff);
 }

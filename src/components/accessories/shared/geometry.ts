@@ -12,5 +12,7 @@ export const bezier = (
   const y = u * u * a[1] + 2 * u * t * b[1] + t * t * c[1]
   const dx = 2 * u * (b[0] - a[0]) + 2 * t * (c[0] - b[0])
   const dy = 2 * u * (b[1] - a[1]) + 2 * t * (c[1] - b[1])
-  return { x, y, angle: (Math.atan2(dy, dx) * 180) / Math.PI }
+  // Arredondado: atan2 pode divergir na última casa entre servidor e navegador, o que quebra a hidratação.
+  const round = (value: number) => Number(value.toFixed(2))
+  return { x: round(x), y: round(y), angle: round((Math.atan2(dy, dx) * 180) / Math.PI) }
 }

@@ -23,15 +23,12 @@
   --color-highlight: var(--highlight);
   --color-primary-foreground: var(--primary-foreground);
 
-  --font-heading: var(--duck-heading-font, inherit);
-
   --radius-sm: 10px;
   --radius-md: 12px;
   --radius-lg: 16px;
 }
 
 .rdd {
-  --font-heading: var(--duck-heading-font, inherit);
   --background: #0b0b14;
   --card: #14142a;
   --alt: #0f0f1e;
@@ -92,6 +89,10 @@
 
   .rdd svg {
     display: block;
+  }
+
+  .rdd .rdd-heading {
+    font-family: var(--duck-heading-font, inherit);
   }
 
   .rdd :focus-visible {

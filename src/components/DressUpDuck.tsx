@@ -168,157 +168,159 @@ function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: strin
   const label = (id: string) => t(`dress.items.${id}`)
 
   return (
-    <div ref={setRoot} className={cn('rdd flex flex-col items-center gap-8', className)}>
-      <div ref={duckBox} className="relative mx-auto">
-        <button
-          type="button"
-          aria-label={t('dress.poke')}
-          onClick={() => setBubble(true)}
-          className="focus-visible:outline-primary relative block aspect-[76/100] w-52 cursor-pointer rounded-lg"
-        >
-          {bubble && <span className="duck-quack">{t('dress.quack')}</span>}
-          <span
-            key={hop}
-            data-dressed={outfit.head ? '' : undefined}
-            className={cn('block size-full', hop > 0 && 'duck-hop')}
+    <div ref={setRoot} className={cn('rdd', className)}>
+      <div className="flex flex-col items-center gap-8">
+        <div ref={duckBox} className="relative mx-auto">
+          <button
+            type="button"
+            aria-label={t('dress.poke')}
+            onClick={() => setBubble(true)}
+            className="focus-visible:outline-primary relative block aspect-[76/100] w-52 cursor-pointer rounded-lg"
           >
-            <DressDuck
-              colors={duckColors[color]}
-              className="size-full overflow-visible"
-              behind={worn
-                .filter((item) => item.behind)
-                .map((item) => (
-                  <g key={item.id} data-accessory={item.id}>
-                    {item.art}
-                  </g>
-                ))}
+            {bubble && <span className="duck-quack">{t('dress.quack')}</span>}
+            <span
+              key={hop}
+              data-dressed={outfit.head ? '' : undefined}
+              className={cn('block size-full', hop > 0 && 'duck-hop')}
             >
-              {worn
-                .filter((item) => !item.behind)
-                .map((item) => (
-                  <g key={item.id} data-accessory={item.id}>
-                    {item.art}
-                  </g>
-                ))}
-            </DressDuck>
-          </span>
-        </button>
-      </div>
-      <ToggleGroup
-        type="single"
-        value={color}
-        aria-label={t('dress.color')}
-        onValueChange={(next) => next && changeColor(next as DuckColorId)}
-        className="gap-2 border-0"
-      >
-        {duckColorIds.map((id) => (
-          <ToggleGroupItem
-            key={id}
-            value={id}
-            aria-label={t(`dress.colors.${id}`)}
-            title={t(`dress.colors.${id}`)}
-            style={{ background: duckColors[id].body, borderColor: duckColors[id].edge }}
-            className="data-[state=on]:ring-primary data-[state=on]:ring-offset-card size-8 min-h-0 min-w-0 rounded-full border-2 data-[state=on]:ring-2 data-[state=on]:ring-offset-2 first:rounded-full last:rounded-full"
-          />
-        ))}
-      </ToggleGroup>
-      <div className="flex flex-wrap justify-center gap-2">
-        <button
-          type="button"
-          onClick={surprise}
-          className="hover:border-primary rounded-full border px-4 py-1.5 text-sm"
-        >
-          {t('dress.surprise')}
-        </button>
-        <button
-          type="button"
-          onClick={() => change({})}
-          disabled={!worn.length}
-          className="hover:border-primary rounded-full border px-4 py-1.5 text-sm disabled:opacity-40"
-        >
-          {t('dress.clear')}
-        </button>
-        <SaveImage getSvg={getSvg} container={root} />
-      </div>
-      <div className="w-full min-w-0 space-y-4">
-        <div>
-          <p className="font-heading text-xl font-bold">{t('dress.title')}</p>
-          <p className="text-muted-foreground text-sm">{t('dress.hint')}</p>
+              <DressDuck
+                colors={duckColors[color]}
+                className="size-full overflow-visible"
+                behind={worn
+                  .filter((item) => item.behind)
+                  .map((item) => (
+                    <g key={item.id} data-accessory={item.id}>
+                      {item.art}
+                    </g>
+                  ))}
+              >
+                {worn
+                  .filter((item) => !item.behind)
+                  .map((item) => (
+                    <g key={item.id} data-accessory={item.id}>
+                      {item.art}
+                    </g>
+                  ))}
+              </DressDuck>
+            </span>
+          </button>
         </div>
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-muted-foreground text-sm">{t('dress.view')}</span>
-          <ToggleGroup
-            type="single"
-            value={view}
-            aria-label={t('dress.view')}
-            onValueChange={(next) => next && changeView(next as View)}
-          >
-            <ToggleGroupItem value="chips" className="px-3">
-              {t('dress.viewChips')}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="images" className="px-3">
-              {t('dress.viewImages')}
-            </ToggleGroupItem>
-          </ToggleGroup>
-        </div>
-        <div role="tablist" aria-label={t('dress.title')} className="flex flex-wrap gap-1 border-b">
-          {slots.map((slot) => (
-            <button
-              key={slot}
-              type="button"
-              role="tab"
-              id={`${uid}-tab-${slot}`}
-              aria-selected={tab === slot}
-              aria-controls={`${uid}-panel`}
-              onClick={() => setTab(slot)}
-              className={cn(
-                '-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm transition-colors',
-                tab === slot
-                  ? 'border-primary text-foreground'
-                  : 'text-muted-foreground hover:text-foreground border-transparent',
-              )}
-            >
-              {t(`dress.${slot}`)}
-              {outfit[slot] && <span aria-hidden className="bg-primary size-1.5 rounded-full" />}
-            </button>
+        <ToggleGroup
+          type="single"
+          value={color}
+          aria-label={t('dress.color')}
+          onValueChange={(next) => next && changeColor(next as DuckColorId)}
+          className="gap-2 border-0"
+        >
+          {duckColorIds.map((id) => (
+            <ToggleGroupItem
+              key={id}
+              value={id}
+              aria-label={t(`dress.colors.${id}`)}
+              title={t(`dress.colors.${id}`)}
+              style={{ background: duckColors[id].body, borderColor: duckColors[id].edge }}
+              className="data-[state=on]:ring-primary data-[state=on]:ring-offset-card size-8 min-h-0 min-w-0 rounded-full border-2 data-[state=on]:ring-2 data-[state=on]:ring-offset-2 first:rounded-full last:rounded-full"
+            />
           ))}
+        </ToggleGroup>
+        <div className="flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            onClick={surprise}
+            className="hover:border-primary rounded-full border px-4 py-1.5 text-sm"
+          >
+            {t('dress.surprise')}
+          </button>
+          <button
+            type="button"
+            onClick={() => change({})}
+            disabled={!worn.length}
+            className="hover:border-primary rounded-full border px-4 py-1.5 text-sm disabled:opacity-40"
+          >
+            {t('dress.clear')}
+          </button>
+          <SaveImage getSvg={getSvg} container={root} />
         </div>
-        <div
-          role="tabpanel"
-          id={`${uid}-panel`}
-          aria-labelledby={`${uid}-tab-${tab}`}
-          className={
-            view === 'images' ? 'grid grid-cols-[repeat(auto-fill,minmax(76px,1fr))] gap-2' : 'flex flex-wrap gap-2'
-          }
-        >
-          {accessories
-            .filter((item) => item.slot === tab)
-            .map((item) =>
-              view === 'images' ? (
-                <AccessoryTile
-                  key={item.id}
-                  label={label(item.id)}
-                  art={item.art}
-                  pressed={outfit[tab] === item.id}
-                  onClick={() => toggle(tab, item.id)}
-                />
-              ) : (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={outfit[tab] === item.id}
-                  onClick={() => toggle(tab, item.id)}
-                  className={cn(
-                    'rounded-full border px-3 py-1 text-sm transition-colors',
-                    outfit[tab] === item.id
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'hover:border-primary',
-                  )}
-                >
-                  {label(item.id)}
-                </button>
-              ),
-            )}
+        <div className="w-full min-w-0 space-y-4">
+          <div>
+            <p className="rdd-heading text-xl font-bold">{t('dress.title')}</p>
+            <p className="text-muted-foreground text-sm">{t('dress.hint')}</p>
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-muted-foreground text-sm">{t('dress.view')}</span>
+            <ToggleGroup
+              type="single"
+              value={view}
+              aria-label={t('dress.view')}
+              onValueChange={(next) => next && changeView(next as View)}
+            >
+              <ToggleGroupItem value="chips" className="px-3">
+                {t('dress.viewChips')}
+              </ToggleGroupItem>
+              <ToggleGroupItem value="images" className="px-3">
+                {t('dress.viewImages')}
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </div>
+          <div role="tablist" aria-label={t('dress.title')} className="flex flex-wrap gap-1 border-b">
+            {slots.map((slot) => (
+              <button
+                key={slot}
+                type="button"
+                role="tab"
+                id={`${uid}-tab-${slot}`}
+                aria-selected={tab === slot}
+                aria-controls={`${uid}-panel`}
+                onClick={() => setTab(slot)}
+                className={cn(
+                  '-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm transition-colors',
+                  tab === slot
+                    ? 'border-primary text-foreground'
+                    : 'text-muted-foreground hover:text-foreground border-transparent',
+                )}
+              >
+                {t(`dress.${slot}`)}
+                {outfit[slot] && <span aria-hidden className="bg-primary size-1.5 rounded-full" />}
+              </button>
+            ))}
+          </div>
+          <div
+            role="tabpanel"
+            id={`${uid}-panel`}
+            aria-labelledby={`${uid}-tab-${tab}`}
+            className={
+              view === 'images' ? 'grid grid-cols-[repeat(auto-fill,minmax(76px,1fr))] gap-2' : 'flex flex-wrap gap-2'
+            }
+          >
+            {accessories
+              .filter((item) => item.slot === tab)
+              .map((item) =>
+                view === 'images' ? (
+                  <AccessoryTile
+                    key={item.id}
+                    label={label(item.id)}
+                    art={item.art}
+                    pressed={outfit[tab] === item.id}
+                    onClick={() => toggle(tab, item.id)}
+                  />
+                ) : (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={outfit[tab] === item.id}
+                    onClick={() => toggle(tab, item.id)}
+                    className={cn(
+                      'rounded-full border px-3 py-1 text-sm transition-colors',
+                      outfit[tab] === item.id
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'hover:border-primary',
+                    )}
+                  >
+                    {label(item.id)}
+                  </button>
+                ),
+              )}
+          </div>
         </div>
       </div>
     </div>

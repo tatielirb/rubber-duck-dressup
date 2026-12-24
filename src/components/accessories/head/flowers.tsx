@@ -11,14 +11,18 @@ const flowerSpots = [
   [38.9, 13],
 ]
 
+// Arredonda: o servidor e o navegador podem divergir na última casa decimal de cos/sin, o que quebra a hidratação.
+const petal = (center: number, fn: (radians: number) => number, angle: number) =>
+  Number((center + 2.2 * fn((angle * Math.PI) / 180)).toFixed(2))
+
 function Flower({ x, y, color }: { x: number; y: number; color: string }) {
   return (
     <g>
       {[0, 72, 144, 216, 288].map((angle) => (
         <circle
           key={angle}
-          cx={x + 2.2 * Math.cos((angle * Math.PI) / 180)}
-          cy={y + 2.2 * Math.sin((angle * Math.PI) / 180)}
+          cx={petal(x, Math.cos, angle)}
+          cy={petal(y, Math.sin, angle)}
           r="1.7"
           fill={color}
           stroke="#c2255c"

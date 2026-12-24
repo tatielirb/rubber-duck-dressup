@@ -82,3 +82,8 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Fonte dos títulos do componente do patinho. */
+.rdd {
+  --duck-heading-font: var(--font-heading);
+}
