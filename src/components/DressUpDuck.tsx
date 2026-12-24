@@ -219,7 +219,7 @@ function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: strin
               aria-label={t(`dress.colors.${id}`)}
               title={t(`dress.colors.${id}`)}
               style={{ background: duckColors[id].body, borderColor: duckColors[id].edge }}
-              className="data-[state=on]:ring-primary data-[state=on]:ring-offset-card size-8 min-h-0 min-w-0 rounded-full border-2 data-[state=on]:ring-2 data-[state=on]:ring-offset-2 first:rounded-full last:rounded-full"
+              className="data-[state=on]:ring-primary data-[state=on]:ring-offset-card size-6 min-h-0 min-w-0 rounded-full border-2 data-[state=on]:ring-2 data-[state=on]:ring-offset-2 first:rounded-full last:rounded-full"
             />
           ))}
         </ToggleGroup>
@@ -289,7 +289,7 @@ function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: strin
             id={`${uid}-panel`}
             aria-labelledby={`${uid}-tab-${tab}`}
             className={
-              view === 'images' ? 'grid grid-cols-[repeat(auto-fill,minmax(76px,1fr))] gap-2' : 'flex flex-wrap gap-2'
+              view === 'images' ? 'grid grid-cols-[repeat(auto-fill,minmax(48px,1fr))] gap-2' : 'flex flex-wrap gap-2'
             }
           >
             {accessories

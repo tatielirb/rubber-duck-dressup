@@ -36,7 +36,7 @@ export function AccessoryTile({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        'flex aspect-square cursor-pointer items-center justify-center rounded-lg border-2 border-[#d99a00] bg-[#7f8cc4] p-2.5 transition-[filter,box-shadow]',
+        'flex aspect-square cursor-pointer items-center justify-center rounded-lg border-2 border-[#d99a00] bg-[#7f8cc4] p-1.5 transition-[filter,box-shadow]',
         pressed ? 'ring-primary ring-offset-card ring-2 ring-offset-2' : 'hover:brightness-110',
       )}
     >
