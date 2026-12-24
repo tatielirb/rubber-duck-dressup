@@ -1,5 +1,14 @@
 # Rubber Duck Dress-Up
 
+[![npm version](https://img.shields.io/npm/v/@tatielirb/rubber-duck-dressup)](https://www.npmjs.com/package/@tatielirb/rubber-duck-dressup)
+[![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
+
+**Live demo:** https://www.tatielirb.com.br/rubber-duck-dress-up · **npm:** https://www.npmjs.com/package/@tatielirb/rubber-duck-dressup
+
+```bash
+npm install @tatielirb/rubber-duck-dressup
+```
+
 An interactive rubber duck you can dress up with 50+ accessories (head, face, neck and extras).
 Each visit starts with a random outfit. Available in Portuguese, English and Spanish, with dark and light themes.
 
