@@ -15,6 +15,15 @@ export function Header() {
           {t('app.title')}
         </p>
         <div className="flex items-center gap-3">
+          <a
+            href="https://www.npmjs.com/package/@tatielirb/rubber-duck-dressup"
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t('common.npmPackage', { version: __PACKAGE_VERSION__ })}
+            className="hover:border-primary rounded-full border px-3 py-1 font-mono text-sm"
+          >
+            npm v{__PACKAGE_VERSION__}
+          </a>
           <LanguageSwitcher />
           <ThemeToggle />
         </div>

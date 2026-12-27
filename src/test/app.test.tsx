@@ -34,6 +34,18 @@ describe('página', () => {
     expect(localStorage.getItem('theme')).toBe('dark')
   })
 
+  it('o menu leva ao pacote no npm com a versão atual', () => {
+    render(<App />)
+    const link = screen.getByRole('link', { name: /Pacote no npm/ })
+    expect(link.getAttribute('href')).toBe('https://www.npmjs.com/package/@tatielirb/rubber-duck-dressup')
+    expect(link.textContent).toBe(`npm v${__PACKAGE_VERSION__}`)
+  })
+
+  it('o rodapé mostra o copyright', () => {
+    render(<App />)
+    expect(screen.getByText(`© ${new Date().getFullYear()} Tatieli Ramos`)).toBeTruthy()
+  })
+
   it('o rodapé leva ao portfólio no domínio próprio', () => {
     render(<App />)
     const link = screen.getByRole('link', { name: 'Ver portfólio' })
