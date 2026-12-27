@@ -1,5 +1,6 @@
 {
   "common": {
+    "npmPackage": "Package on npm, version {{version}}",
     "language": "Language",
     "toggleTheme": "Switch between dark and light mode"
   },

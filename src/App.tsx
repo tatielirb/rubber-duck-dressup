@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next'
 import { DressUpDuck } from '@/components/DressUpDuck'
 import { Header } from '@/components/Header'
+import { FooterDuck } from '@/components/FooterDuck'
 import { Card } from '@/components/ui/card'
 
 export default function App() {
@@ -10,7 +11,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-5xl px-6 py-12">
+      <main className="mx-auto max-w-5xl px-6 pt-12 pb-36">
         <h1 className="text-4xl sm:text-5xl">
           <span className="from-primary to-highlight bg-linear-to-r bg-clip-text text-transparent">
             {t('app.title')}
@@ -21,12 +22,19 @@ export default function App() {
           <DressUpDuck locale={i18n.language} />
         </Card>
       </main>
-      <footer className="text-muted-foreground border-t py-8 text-center text-sm">
-        <p>
-          {t('app.footer')}{' '}
-          <a className="text-primary underline" href="https://www.tatielirb.com.br/">
-            {t('app.portfolio')}
-          </a>
+      <footer className="bg-header text-muted-foreground fixed inset-x-0 bottom-0 z-20 border-t py-10 text-sm leading-tight backdrop-blur">
+        <p className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-2 px-6">
+          <span className="flex items-center gap-2">
+            © {new Date().getFullYear()} Tatieli Ramos
+            <FooterDuck width={18} height={18} className="duck-bob" />
+          </span>
+          <span aria-hidden>·</span>
+          <span>
+            {t('app.footer')}{' '}
+            <a className="text-primary underline" href="https://www.tatielirb.com.br/">
+              {t('app.portfolio')}
+            </a>
+          </span>
         </p>
       </footer>
     </>
