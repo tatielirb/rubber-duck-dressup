@@ -24,6 +24,15 @@ export function Header() {
           >
             npm v{__PACKAGE_VERSION__}
           </a>
+          <a
+            href="https://github.com/tatielirb/rubber-duck-dressup"
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t('common.githubRepo')}
+            className="hover:border-primary rounded-full border px-3 py-1 font-mono text-sm"
+          >
+            GitHub
+          </a>
           <LanguageSwitcher />
           <ThemeToggle />
         </div>
