@@ -1,4 +1,6 @@
 // © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
+import { drawFrame, frameLayout, isDarkColor, type FrameStyle } from './exportFrame'
+
 export type FormatId = 'avatar' | 'feed' | 'story' | 'wide'
 
 export type ImageFormat = {
@@ -61,8 +63,16 @@ function copyHidden(source: SVGSVGElement, clone: SVGSVGElement) {
   })
 }
 
-export async function renderDuckPng(svg: SVGSVGElement, format: ImageFormat): Promise<Blob> {
-  const rect = fitRect(exportViewBox, format, format.padding)
+export const defaultFrameStyle: FrameStyle = 'fun'
+
+export async function renderDuckPng(
+  svg: SVGSVGElement,
+  format: ImageFormat,
+  frameStyle: FrameStyle = defaultFrameStyle,
+): Promise<Blob> {
+  const layout = frameLayout(format)
+  const fitted = fitRect(exportViewBox, layout.area, format.padding)
+  const rect = { ...fitted, x: fitted.x + layout.area.x, y: fitted.y + layout.area.y }
   const clone = svg.cloneNode(true) as SVGSVGElement
   copyHidden(svg, clone)
   if (svg.hasAttribute('data-dark-body')) addRim(clone)
@@ -88,8 +98,22 @@ export async function renderDuckPng(svg: SVGSVGElement, format: ImageFormat): Pr
 
   // O fundo acompanha o tema que a pessoa está vendo (escuro ou claro).
   const themeRoot = svg.closest('.rdd') ?? document.documentElement
-  context.fillStyle = getComputedStyle(themeRoot).getPropertyValue('--background').trim() || '#0b0b14'
+  const token = (name: string, fallback: string) =>
+    getComputedStyle(themeRoot).getPropertyValue(name).trim() || fallback
+  const background = token('--background', '#0b0b14')
+  context.fillStyle = background
   context.fillRect(0, 0, canvas.width, canvas.height)
+
+  const font = token('--duck-heading-font', 'system-ui, sans-serif')
+  await document.fonts?.load(`700 ${layout.badge.fontSize}px ${font}`).catch(() => [])
+  const theme = {
+    dark: isDarkColor(background),
+    primary: token('--primary', '#7db0ff'),
+    highlight: token('--highlight', '#bca4ff'),
+    foreground: token('--foreground', '#f2f2fa'),
+    font,
+  }
+  drawFrame(context, layout, theme, frameStyle)
   context.drawImage(image, rect.x, rect.y, rect.width, rect.height)
 
   return new Promise((resolve, reject) => {
