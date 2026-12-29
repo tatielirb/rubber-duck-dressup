@@ -20,7 +20,7 @@ export const imageFormats: ImageFormat[] = [
 
 /**
  * Área do desenho. Alguns acessórios passam da moldura do patinho: o guarda-chuva sobe até y = -30, o notebook vai até
- * x = -7 e o skate desce até y = 67. Esta área cobre todos os 57 com uma folga pequena.
+ * x = -7 e o skate desce até y = 67. Esta área cobre todos os 74 com uma folga pequena.
  */
 export const exportViewBox = { x: -10, y: -34, width: 76, height: 104 }
 

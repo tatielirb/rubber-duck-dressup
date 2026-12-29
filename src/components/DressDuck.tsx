@@ -1,5 +1,5 @@
 // © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { duckColors, type DuckColors } from '@/lib/duckColors'
 
 export function DressDuck({
@@ -18,6 +18,14 @@ export function DressDuck({
       data-duck
       data-dark-body={colors.eyeRing ? '' : undefined}
       viewBox="-6 -34 76 100"
+      style={
+        {
+          '--duck-body': colors.body,
+          '--duck-edge': colors.edge,
+          '--duck-shine': colors.shine,
+          '--duck-eye-ring': colors.eyeRing ?? 'transparent',
+        } as CSSProperties
+      }
       aria-hidden
       className={className}
     >
