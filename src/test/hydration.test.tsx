@@ -1,6 +1,9 @@
 // © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
-import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { act } from 'react'
+import { hydrateRoot } from 'react-dom/client'
+import { renderToStaticMarkup, renderToString } from 'react-dom/server'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { DressUpDuck } from '@/components/DressUpDuck'
 import { accessories } from '@/components/accessories'
 import { bezier } from '@/components/accessories/shared/geometry'
 
@@ -20,5 +23,39 @@ describe('hidratação', () => {
     const coordinates = [...html.matchAll(/c[xy]="([\d.]+)"/g)].map((match) => match[1])
     expect(coordinates.length).toBeGreaterThan(0)
     expect(coordinates.every((value) => decimals(Number(value)) <= 2)).toBe(true)
+  })
+
+  describe('preferências salvas no navegador', () => {
+    beforeAll(() => {
+      Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+    })
+
+    afterEach(() => {
+      localStorage.clear()
+      sessionStorage.clear()
+      vi.restoreAllMocks()
+    })
+
+    it('hidrata sem divergência quando a cor e o modo salvos diferem do padrão do servidor', async () => {
+      sessionStorage.setItem('duck-outfit', '{}')
+      const container = document.createElement('div')
+      document.body.append(container)
+      container.innerHTML = renderToString(<DressUpDuck locale="pt" />)
+
+      localStorage.setItem('duck-color', 'blue')
+      localStorage.setItem('duck-view', 'chips')
+      const errors = vi.fn()
+      vi.spyOn(console, 'error').mockImplementation(errors)
+
+      let root: ReturnType<typeof hydrateRoot>
+      await act(async () => {
+        root = hydrateRoot(container, <DressUpDuck locale="pt" />, { onRecoverableError: errors })
+      })
+
+      expect(errors).not.toHaveBeenCalled()
+      expect(container.querySelector('[data-duck] g')?.getAttribute('fill')).toBe('#5DB7FF')
+      await act(async () => root.unmount())
+      container.remove()
+    })
   })
 })
