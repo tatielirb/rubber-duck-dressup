@@ -1,0 +1,19 @@
+name: Feature or accessory idea
+description: Suggest a new feature or a new accessory for the duck
+labels: [feature]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: For a new accessory, say which one and where it goes (head, face, body...).
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it be useful?
+  - type: textarea
+    id: extra
+    attributes:
+      label: References or sketches
