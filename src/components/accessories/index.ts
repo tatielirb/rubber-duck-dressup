@@ -6,11 +6,13 @@ import crown from './head/crown'
 import flowers from './head/flowers'
 import tophat from './head/tophat'
 import cap from './head/cap'
+import { mariocap, luigicap, wariocap, waluigicap, firefightercap } from './head/gamecaps'
 import grad from './head/grad'
 import wizard from './head/wizard'
 import propeller from './head/propeller'
 import cateye from './face/cateye'
 import round from './face/round'
+import { starglasses, heartglasses, hypnoglasses } from './face/funnyglasses'
 import sunglasses from './face/sunglasses'
 import nerd from './face/nerd'
 import headphone from './face/headphone'
@@ -54,6 +56,18 @@ import gamepad from './extra/gamepad'
 import guitar from './extra/guitar'
 import { blackcat, orangecat, whitecat, tabbycat } from './extra/kittens'
 import capybara from './extra/capybara'
+import paintbrush from './extra/paintbrush'
+import easel from './extra/easel'
+import backpack from './extra/backpack'
+import {
+  lanyardsunflower,
+  lanyardpuzzle,
+  lanyardinfinity,
+  lanyardautism,
+  lanyardpurple,
+  lanyardwhite,
+  lanyardtrans,
+} from './neck/lanyards'
 
 export type { Accessory, Slot }
 
@@ -64,11 +78,19 @@ export const accessories: Accessory[] = [
   flowers,
   tophat,
   cap,
+  mariocap,
+  luigicap,
+  wariocap,
+  waluigicap,
+  firefightercap,
   grad,
   wizard,
   propeller,
   cateye,
   round,
+  starglasses,
+  heartglasses,
+  hypnoglasses,
   sunglasses,
   nerd,
   headphone,
@@ -81,6 +103,13 @@ export const accessories: Accessory[] = [
   goldchain,
   punk,
   badge,
+  lanyardsunflower,
+  lanyardpuzzle,
+  lanyardinfinity,
+  lanyardautism,
+  lanyardpurple,
+  lanyardwhite,
+  lanyardtrans,
   shower,
   beanie,
   birthday,
@@ -115,6 +144,9 @@ export const accessories: Accessory[] = [
   whitecat,
   tabbycat,
   capybara,
+  paintbrush,
+  easel,
+  backpack,
 ]
 
 export const slots: Slot[] = ['head', 'face', 'neck', 'extra']
