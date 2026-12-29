@@ -1,6 +1,7 @@
 {
   "common": {
     "npmPackage": "Paquete en npm, versión {{version}}",
+    "githubRepo": "Repositorio en GitHub",
     "language": "Idioma",
     "toggleTheme": "Cambiar entre modo oscuro y claro"
   },

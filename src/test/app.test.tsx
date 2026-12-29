@@ -41,6 +41,13 @@ describe('página', () => {
     expect(link.textContent).toBe(`npm v${__PACKAGE_VERSION__}`)
   })
 
+  it('o menu leva ao repositório no GitHub', () => {
+    render(<App />)
+    const link = screen.getByRole('link', { name: /Repositório no GitHub/ })
+    expect(link.getAttribute('href')).toBe('https://github.com/tatielirb/rubber-duck-dressup')
+    expect(link.textContent).toBe('GitHub')
+  })
+
   it('o rodapé mostra o copyright', () => {
     render(<App />)
     expect(screen.getByText(`© ${new Date().getFullYear()} Tatieli Ramos`)).toBeTruthy()
