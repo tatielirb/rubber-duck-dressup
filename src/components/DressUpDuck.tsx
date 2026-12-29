@@ -18,26 +18,37 @@ function keysFor(prefix: string) {
     color: `${prefix}-color`,
     outfit: `${prefix}-outfit`,
     event: `${prefix}-outfit-change`,
+    prefsEvent: `${prefix}-preferences-change`,
   }
 }
 
 type Keys = ReturnType<typeof keysFor>
 
-function readView(keys: Keys): View {
+const memory = new Map<string, string>()
+
+function readStored(key: string) {
   try {
-    return localStorage.getItem(keys.view) === 'chips' ? 'chips' : 'images'
+    return localStorage.getItem(key)
   } catch {
-    return 'images'
+    return memory.get(key) ?? null
   }
 }
 
-function readColor(keys: Keys): DuckColorId {
+function writeStored(key: string, value: string) {
   try {
-    const saved = localStorage.getItem(keys.color)
-    return duckColorIds.find((id) => id === saved) ?? 'yellow'
+    localStorage.setItem(key, value)
   } catch {
-    return 'yellow'
+    memory.set(key, value)
   }
+}
+
+function readView(keys: Keys): View {
+  return readStored(keys.view) === 'chips' ? 'chips' : 'images'
+}
+
+function readColor(keys: Keys): DuckColorId {
+  const saved = readStored(keys.color)
+  return duckColorIds.find((id) => id === saved) ?? 'yellow'
 }
 
 type Outfit = Partial<Record<Slot, string>>
@@ -117,15 +128,27 @@ function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: strin
   const [hop, setHop] = useState(0)
   const [bubble, setBubble] = useState(false)
   const [tab, setTab] = useState<Slot>('head')
-  const [view, setView] = useState<View>(() => readView(keys))
-  const [color, setColor] = useState<DuckColorId>(() => readColor(keys))
+  const subscribePreferences = useCallback(
+    (callback: () => void) => {
+      window.addEventListener(keys.prefsEvent, callback)
+      window.addEventListener('storage', callback)
+      return () => {
+        window.removeEventListener(keys.prefsEvent, callback)
+        window.removeEventListener('storage', callback)
+      }
+    },
+    [keys],
+  )
+  // O servidor não tem localStorage: o snapshot do servidor é o padrão e a preferência salva entra após a hidratação.
+  const view = useSyncExternalStore(subscribePreferences, () => readView(keys), (): View => 'images')
+  const color = useSyncExternalStore(subscribePreferences, () => readColor(keys), (): DuckColorId => 'yellow')
 
-  const changeView = (next: View) => {
-    setView(next)
-    try {
-      localStorage.setItem(keys.view, next)
-    } catch {}
+  const savePreference = (key: string, value: string) => {
+    writeStored(key, value)
+    window.dispatchEvent(new Event(keys.prefsEvent))
   }
+
+  const changeView = (next: View) => savePreference(keys.view, next)
 
   useEffect(() => {
     try {
@@ -149,12 +172,7 @@ function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: strin
     change(next)
   }
 
-  const changeColor = (next: DuckColorId) => {
-    setColor(next)
-    try {
-      localStorage.setItem(keys.color, next)
-    } catch {}
-  }
+  const changeColor = (next: DuckColorId) => savePreference(keys.color, next)
 
   const surprise = () => {
     change(randomOutfit())
