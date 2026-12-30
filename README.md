@@ -45,6 +45,7 @@ export function About() {
 | --------------- | ------------------------------------------------------------------------------------------- |
 | `locale`        | Language of the texts: `pt`, `en` or `es` (`pt-BR`, `en-US`... also work). Default: `en`.   |
 | `storagePrefix` | Prefix of the keys kept in the browser (`localStorage` and `sessionStorage`). Default: `duck`. |
+| `onEvent` | Called on each user action (`accessory_selected`, `color_changed`, `surprise_clicked`, `outfit_cleared`, `duck_poked`, `image_saved`, `image_save_failed`). The package sends nothing by itself. |
 | `className`     | Class added to the root element.                                                            |
 
 Also exported: `DressDuck` (just the duck SVG), `accessories`, `slots`, `duckColors`, `duckColorIds`, and the image

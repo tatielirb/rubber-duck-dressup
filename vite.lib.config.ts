@@ -54,6 +54,7 @@ export default defineConfig({
         'src/components/DuckIcon.tsx',
         'src/lib/theme.ts',
         'src/lib/birthday.ts',
+        'src/lib/analytics.ts',
       ],
     })],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
