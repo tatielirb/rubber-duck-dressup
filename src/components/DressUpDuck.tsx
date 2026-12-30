@@ -9,6 +9,17 @@ import { duckColorIds, duckColors, type DuckColorId } from '@/lib/duckColors'
 import { DuckTextProvider, useDuckText } from '@/lib/text'
 import { cn } from '@/lib/utils'
 
+export type DuckEventName =
+  | 'accessory_selected'
+  | 'color_changed'
+  | 'surprise_clicked'
+  | 'outfit_cleared'
+  | 'duck_poked'
+  | 'image_saved'
+  | 'image_save_failed'
+
+export type DuckEventHandler = (event: DuckEventName, data?: Record<string, string>) => void
+
 type View = 'chips' | 'images'
 
 /** Chaves do navegador. O prefixo evita colisão com o site que usar o componente. */
@@ -100,17 +111,27 @@ export type DressUpDuckProps = {
   /** Prefixo das chaves guardadas no navegador. Padrão: `duck`. */
   storagePrefix?: string
   className?: string
+  /** Chamado a cada ação da pessoa, para quem quiser medir o uso. O pacote não envia nada por conta própria. */
+  onEvent?: DuckEventHandler
 }
 
-export function DressUpDuck({ locale, storagePrefix = 'duck', className }: DressUpDuckProps) {
+export function DressUpDuck({ locale, storagePrefix = 'duck', className, onEvent }: DressUpDuckProps) {
   return (
     <DuckTextProvider locale={locale}>
-      <DressUpDuckContent storagePrefix={storagePrefix} className={className} />
+      <DressUpDuckContent storagePrefix={storagePrefix} className={className} onEvent={onEvent} />
     </DuckTextProvider>
   )
 }
 
-function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: string; className?: string }) {
+function DressUpDuckContent({
+  storagePrefix,
+  className,
+  onEvent,
+}: {
+  storagePrefix: string
+  className?: string
+  onEvent?: DuckEventHandler
+}) {
   const t = useDuckText()
   const uid = useId()
   const keys = useMemo(() => keysFor(storagePrefix), [storagePrefix])
@@ -170,11 +191,13 @@ function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: strin
   const toggle = (slot: Slot, id: string) => {
     const next = { ...outfit, [slot]: outfit[slot] === id ? undefined : id }
     change(next)
+    if (next[slot]) onEvent?.('accessory_selected', { accessory: id, slot })
   }
 
   const changeColor = (next: DuckColorId) => savePreference(keys.color, next)
 
   const surprise = () => {
+    onEvent?.('surprise_clicked')
     change(randomOutfit())
     changeColor(duckColorIds[Math.floor(Math.random() * duckColorIds.length)])
   }
@@ -192,7 +215,10 @@ function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: strin
           <button
             type="button"
             aria-label={t('dress.poke')}
-            onClick={() => setBubble(true)}
+            onClick={() => {
+              setBubble(true)
+              onEvent?.('duck_poked')
+            }}
             className="focus-visible:outline-primary relative block aspect-[76/100] w-52 cursor-pointer rounded-lg"
           >
             {bubble && <span className="duck-quack">{t('dress.quack')}</span>}
@@ -227,7 +253,11 @@ function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: strin
           type="single"
           value={color}
           aria-label={t('dress.color')}
-          onValueChange={(next) => next && changeColor(next as DuckColorId)}
+          onValueChange={(next) => {
+            if (!next) return
+            changeColor(next as DuckColorId)
+            onEvent?.('color_changed', { color: next })
+          }}
           className="gap-2 border-0"
         >
           {duckColorIds.map((id) => (
@@ -251,13 +281,16 @@ function DressUpDuckContent({ storagePrefix, className }: { storagePrefix: strin
           </button>
           <button
             type="button"
-            onClick={() => change({})}
+            onClick={() => {
+              change({})
+              onEvent?.('outfit_cleared')
+            }}
             disabled={!worn.length}
             className="hover:border-primary rounded-full border px-4 py-1.5 text-sm disabled:opacity-40"
           >
             {t('dress.clear')}
           </button>
-          <SaveImage getSvg={getSvg} container={root} />
+          <SaveImage getSvg={getSvg} container={root} onEvent={onEvent} />
         </div>
         <div className="w-full min-w-0 space-y-4">
           <div>

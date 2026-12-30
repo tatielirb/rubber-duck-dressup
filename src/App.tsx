@@ -4,6 +4,7 @@ import { DressUpDuck } from '@/components/DressUpDuck'
 import { Header } from '@/components/Header'
 import { FooterDuck } from '@/components/FooterDuck'
 import { Card } from '@/components/ui/card'
+import { track } from '@/lib/analytics'
 
 export default function App() {
   const { t, i18n } = useTranslation()
@@ -19,7 +20,7 @@ export default function App() {
         </h1>
         <p className="text-muted-foreground mt-4 max-w-xl text-lg">{t('app.tagline')}</p>
         <Card className="mx-auto mt-10 max-w-3xl">
-          <DressUpDuck locale={i18n.language} />
+          <DressUpDuck locale={i18n.language} onEvent={track} />
         </Card>
       </main>
       <footer className="bg-header text-muted-foreground fixed inset-x-0 bottom-0 z-20 border-t py-10 text-sm leading-tight backdrop-blur">

@@ -2,15 +2,18 @@
 import { Popover } from 'radix-ui'
 import { useState } from 'react'
 import { imageFormats, saveDuckImage, type ImageFormat } from '@/lib/exportImage'
+import type { DuckEventHandler } from '@/components/DressUpDuck'
 import { useDuckText } from '@/lib/text'
 
 export function SaveImage({
   getSvg,
   container,
+  onEvent,
 }: {
   getSvg: () => SVGSVGElement | null
   /** Onde o menu é desenhado. Precisa estar dentro do componente para herdar as cores do tema. */
   container?: HTMLElement | null
+  onEvent?: DuckEventHandler
 }) {
   const t = useDuckText()
   const [open, setOpen] = useState(false)
@@ -23,8 +26,10 @@ export function SaveImage({
     try {
       await saveDuckImage(svg, format)
       setOpen(false)
+      onEvent?.('image_saved', { format: format.id })
     } catch {
       setFailed(true)
+      onEvent?.('image_save_failed', { format: format.id })
     }
   }
 
