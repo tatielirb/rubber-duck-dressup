@@ -1,4 +1,5 @@
 // © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
+import { Toolbar } from 'radix-ui'
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { accessories, slots, type Slot } from '@/components/accessories'
 import { AccessoryTile } from '@/components/AccessoryTile'
@@ -21,6 +22,17 @@ export type DuckEventName =
 export type DuckEventHandler = (event: DuckEventName, data?: Record<string, string>) => void
 
 type View = 'chips' | 'images'
+
+function tabAfter(current: Slot, key: string): Slot | undefined {
+  const index = slots.indexOf(current)
+  const targets: Record<string, Slot> = {
+    ArrowRight: slots[(index + 1) % slots.length],
+    ArrowLeft: slots[(index - 1 + slots.length) % slots.length],
+    Home: slots[0],
+    End: slots[slots.length - 1],
+  }
+  return targets[key]
+}
 
 /** Chaves do navegador. O prefixo evita colisão com o site que usar o componente. */
 function keysFor(prefix: string) {
@@ -221,7 +233,6 @@ function DressUpDuckContent({
             }}
             className="focus-visible:outline-primary relative block aspect-[76/100] w-52 cursor-pointer rounded-lg"
           >
-            {bubble && <span className="duck-quack">{t('dress.quack')}</span>}
             <span
               key={hop}
               data-dressed={outfit.head ? '' : undefined}
@@ -248,6 +259,7 @@ function DressUpDuckContent({
               </DressDuck>
             </span>
           </button>
+          <span role="status">{bubble && <span className="duck-quack">{t('dress.quack')}</span>}</span>
         </div>
         <ToggleGroup
           type="single"
@@ -282,11 +294,12 @@ function DressUpDuckContent({
           <button
             type="button"
             onClick={() => {
+              if (!worn.length) return
               change({})
               onEvent?.('outfit_cleared')
             }}
-            disabled={!worn.length}
-            className="hover:border-primary rounded-full border px-4 py-1.5 text-sm disabled:opacity-40"
+            aria-disabled={!worn.length}
+            className="hover:border-primary rounded-full border px-4 py-1.5 text-sm aria-disabled:opacity-40"
           >
             {t('dress.clear')}
           </button>
@@ -294,7 +307,7 @@ function DressUpDuckContent({
         </div>
         <div className="w-full min-w-0 space-y-4">
           <div>
-            <p className="rdd-heading text-xl font-bold">{t('dress.title')}</p>
+            <h2 className="rdd-heading text-xl font-bold">{t('dress.title')}</h2>
             <p className="text-muted-foreground text-sm">{t('dress.hint')}</p>
           </div>
           <div className="flex items-center justify-between gap-3">
@@ -322,7 +335,15 @@ function DressUpDuckContent({
                 id={`${uid}-tab-${slot}`}
                 aria-selected={tab === slot}
                 aria-controls={`${uid}-panel`}
+                tabIndex={tab === slot ? 0 : -1}
                 onClick={() => setTab(slot)}
+                onKeyDown={(event) => {
+                  const next = tabAfter(slot, event.key)
+                  if (!next) return
+                  event.preventDefault()
+                  setTab(next)
+                  document.getElementById(`${uid}-tab-${next}`)?.focus()
+                }}
                 className={cn(
                   '-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm transition-colors',
                   tab === slot
@@ -331,46 +352,56 @@ function DressUpDuckContent({
                 )}
               >
                 {t(`dress.${slot}`)}
-                {outfit[slot] && <span aria-hidden className="bg-primary size-1.5 rounded-full" />}
+                {outfit[slot] && (
+                  <>
+                    <span aria-hidden className="bg-primary size-1.5 rounded-full" />
+                    <span className="sr-only">
+                      , {t('dress.wearing')} {label(outfit[slot])}
+                    </span>
+                  </>
+                )}
               </button>
             ))}
           </div>
-          <div
-            role="tabpanel"
-            id={`${uid}-panel`}
-            aria-labelledby={`${uid}-tab-${tab}`}
-            className={
-              view === 'images' ? 'grid grid-cols-[repeat(auto-fill,minmax(48px,1fr))] gap-2' : 'flex flex-wrap gap-2'
-            }
-          >
-            {accessories
-              .filter((item) => item.slot === tab)
-              .map((item) =>
-                view === 'images' ? (
-                  <AccessoryTile
-                    key={item.id}
-                    label={label(item.id)}
-                    art={item.art}
-                    pressed={outfit[tab] === item.id}
-                    onClick={() => toggle(tab, item.id)}
-                  />
-                ) : (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={outfit[tab] === item.id}
-                    onClick={() => toggle(tab, item.id)}
-                    className={cn(
-                      'rounded-full border px-3 py-1 text-sm transition-colors',
-                      outfit[tab] === item.id
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'hover:border-primary',
-                    )}
-                  >
-                    {label(item.id)}
-                  </button>
-                ),
-              )}
+          <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${tab}`}>
+            <Toolbar.Root
+              key={tab}
+              aria-label={t(`dress.${tab}`)}
+              className={
+                view === 'images' ? 'grid grid-cols-[repeat(auto-fill,minmax(48px,1fr))] gap-2' : 'flex flex-wrap gap-2'
+              }
+            >
+              {accessories
+                .filter((item) => item.slot === tab)
+                .map((item) =>
+                  view === 'images' ? (
+                    <Toolbar.Button key={item.id} asChild>
+                      <AccessoryTile
+                        label={label(item.id)}
+                        art={item.art}
+                        pressed={outfit[tab] === item.id}
+                        onClick={() => toggle(tab, item.id)}
+                      />
+                    </Toolbar.Button>
+                  ) : (
+                    <Toolbar.Button key={item.id} asChild>
+                      <button
+                        type="button"
+                        aria-pressed={outfit[tab] === item.id}
+                        onClick={() => toggle(tab, item.id)}
+                        className={cn(
+                          'rounded-full border px-3 py-1 text-sm transition-colors',
+                          outfit[tab] === item.id
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'hover:border-primary',
+                        )}
+                      >
+                        {label(item.id)}
+                      </button>
+                    </Toolbar.Button>
+                  ),
+                )}
+            </Toolbar.Root>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 {
   "common": {
-    "npmPackage": "Package on npm, version {{version}}",
+    "npmPackage": "npm v{{version}}: Package on npm",
     "githubRepo": "Repository on GitHub",
     "language": "Language",
     "toggleTheme": "Switch between dark and light mode"
@@ -22,6 +22,7 @@
     "poke": "Poke the duck",
     "quack": "Quack!",
     "extra": "Extras",
+    "wearing": "wearing",
     "view": "View",
     "viewChips": "Text",
     "viewImages": "Images",

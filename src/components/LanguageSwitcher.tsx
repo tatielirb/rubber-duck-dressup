@@ -18,7 +18,7 @@ export function LanguageSwitcher() {
       }}
     >
       {languages.map((item) => (
-        <ToggleGroupItem key={item} value={item} lang={item} aria-label={names[item]}>
+        <ToggleGroupItem key={item} value={item} lang={item} aria-label={`${item.toUpperCase()}: ${names[item]}`}>
           {item.toUpperCase()}
         </ToggleGroupItem>
       ))}

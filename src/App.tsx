@@ -13,7 +13,7 @@ export default function App() {
     <>
       <Header />
       <main className="mx-auto max-w-5xl px-6 pt-12 pb-36">
-        <h1 className="text-4xl sm:text-5xl">
+        <h1 className="text-4xl text-balance sm:text-5xl">
           <span className="from-primary to-highlight bg-linear-to-r bg-clip-text text-transparent">
             {t('app.title')}
           </span>
@@ -23,16 +23,18 @@ export default function App() {
           <DressUpDuck locale={i18n.language} onEvent={track} />
         </Card>
       </main>
-      <footer className="bg-header text-muted-foreground fixed inset-x-0 bottom-0 z-20 border-t py-10 text-sm leading-tight backdrop-blur">
+      <footer className="bg-header text-muted-foreground fixed inset-x-0 bottom-0 z-20 border-t py-4 text-center text-sm leading-tight sm:py-10 backdrop-blur">
         <p className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-2 px-6">
           <span className="flex items-center gap-2">
             © {new Date().getFullYear()} Tatieli Ramos
             <FooterDuck width={18} height={18} className="duck-bob" />
           </span>
-          <span aria-hidden>·</span>
-          <span>
+          <span aria-hidden className="hidden sm:inline">
+            ·
+          </span>
+          <span className="text-balance">
             {t('app.footer')}{' '}
-            <a className="text-primary underline" href="https://www.tatielirb.com.br/">
+            <a className="text-primary mt-1 block whitespace-nowrap underline sm:mt-0 sm:inline" href="https://www.tatielirb.com.br/">
               {t('app.portfolio')}
             </a>
           </span>

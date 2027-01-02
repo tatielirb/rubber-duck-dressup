@@ -1,6 +1,6 @@
 {
   "common": {
-    "npmPackage": "Pacote no npm, versão {{version}}",
+    "npmPackage": "npm v{{version}}: Pacote no npm",
     "githubRepo": "Repositório no GitHub",
     "language": "Idioma",
     "toggleTheme": "Alternar entre modo escuro e claro"
@@ -22,6 +22,7 @@
     "poke": "Clique no patinho",
     "quack": "Quá!",
     "extra": "Extras",
+    "wearing": "vestindo",
     "view": "Exibição",
     "viewChips": "Texto",
     "viewImages": "Imagens",

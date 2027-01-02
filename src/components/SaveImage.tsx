@@ -42,6 +42,7 @@ export function SaveImage({
       </Popover.Trigger>
       <Popover.Portal container={container}>
         <Popover.Content
+          aria-label={t('dress.save.button')}
           align="start"
           sideOffset={8}
           className="bg-card z-50 w-72 max-w-[calc(100vw-2rem)] rounded-lg border p-2 shadow-lg"
