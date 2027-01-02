@@ -57,6 +57,10 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-block: 9rem;
+  }
+
   * {
     border-color: var(--border);
   }
@@ -85,7 +89,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .duck-bob {
-    animation: duck-bob 3s ease-in-out infinite;
+    animation: duck-bob 2.4s ease-in-out 2;
     transform-origin: 50% 90%;
   }
 

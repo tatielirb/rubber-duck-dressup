@@ -1,5 +1,5 @@
 // © 2026 Tatieli Ramos. Licensed under the PolyForm Noncommercial License 1.0.0.
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 // Mostra só o item, sem o patinho. O desenho nasce nas coordenadas do patinho, então
@@ -8,12 +8,12 @@ export function AccessoryTile({
   label,
   art,
   pressed,
-  onClick,
-}: {
+  className,
+  ...props
+}: ComponentProps<'button'> & {
   label: string
   art: ReactNode
   pressed: boolean
-  onClick: () => void
 }) {
   const svg = useRef<SVGSVGElement>(null)
   const group = useRef<SVGGElement>(null)
@@ -30,14 +30,15 @@ export function AccessoryTile({
 
   return (
     <button
+      {...props}
       type="button"
       aria-label={label}
       title={label}
       aria-pressed={pressed}
-      onClick={onClick}
       className={cn(
         'flex aspect-square cursor-pointer items-center justify-center rounded-lg border-2 border-[#d99a00] bg-[#7f8cc4] p-1.5 transition-[filter,box-shadow]',
         pressed ? 'ring-primary ring-offset-card ring-2 ring-offset-2' : 'hover:brightness-110',
+        className,
       )}
     >
       <svg ref={svg} viewBox="-8 -8 66 66" aria-hidden className="item-bare size-full overflow-hidden!">

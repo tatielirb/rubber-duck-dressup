@@ -79,7 +79,7 @@
     cursor: pointer;
   }
 
-  .rdd button:disabled {
+  .rdd button[aria-disabled='true'] {
     cursor: default;
   }
 

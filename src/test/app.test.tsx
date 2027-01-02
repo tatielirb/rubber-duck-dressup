@@ -18,7 +18,7 @@ afterEach(() => {
 describe('página', () => {
   it('troca o idioma e lembra a escolha', async () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('radio', { name: 'English' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'EN: English' }))
     expect(await screen.findByText('Dress up the duck')).toBeTruthy()
     expect(localStorage.getItem('lang')).toBe('en')
     expect(document.documentElement.lang).toBe('en')
@@ -34,9 +34,17 @@ describe('página', () => {
     expect(localStorage.getItem('theme')).toBe('dark')
   })
 
+  it('o nome de cada idioma começa pela sigla visível', () => {
+    render(<App />)
+    for (const name of ['PT: Português', 'EN: English', 'ES: Español']) {
+      expect(screen.getByRole('radio', { name })).toBeTruthy()
+    }
+  })
+
   it('o menu leva ao pacote no npm com a versão atual', () => {
     render(<App />)
     const link = screen.getByRole('link', { name: /Pacote no npm/ })
+    expect(link.getAttribute('aria-label')).toContain(link.textContent)
     expect(link.getAttribute('href')).toBe('https://www.npmjs.com/package/@tatielirb/rubber-duck-dressup')
     expect(link.textContent).toBe(`npm v${__PACKAGE_VERSION__}`)
   })
